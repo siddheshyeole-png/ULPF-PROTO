@@ -1,0 +1,52 @@
+{
+  "version": "1.1.0",
+  "name": "OCSF Schema",
+  "description": "Open Cybersecurity Schema Framework v1.1.0 offline specification",
+  "categories": {
+    "1": {
+      "name": "system",
+      "caption": "System Activity",
+      "uid": 1
+    },
+    "3": {
+      "name": "iam",
+      "caption": "Identity & Access Management",
+      "uid": 3
+    },
+    "4": {
+      "name": "network",
+      "caption": "Network Activity",
+      "uid": 4
+    }
+  },
+  "classes": {
+    "3002": {
+      "name": "authentication",
+      "caption": "Authentication",
+      "category_uid": 3,
+      "class_uid": 3002,
+      "file": "classes/authentication_3002.json"
+    },
+    "4001": {
+      "name": "network_activity",
+      "caption": "Network Activity",
+      "category_uid": 4,
+      "class_uid": 4001,
+      "file": "classes/network_activity_4001.json"
+    },
+    "1007": {
+      "name": "process_activity",
+      "caption": "Process Activity",
+      "category_uid": 1,
+      "class_uid": 1007,
+      "file": "classes/process_activity_1007.json"
+    },
+    "1001": {
+      "name": "file_activity",
+      "caption": "File Activity",
+      "category_uid": 1,
+      "class_uid": 1001,
+      "file": "classes/file_activity_1001.json"
+    }
+  }
+}

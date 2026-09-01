@@ -1,0 +1,28 @@
+# =============================================================================
+# Fluent Bit Sidecar — Log Collection for ULPF
+# =============================================================================
+# Base image: Official Fluent Bit 3.2 (Alpine-based, minimal)
+# Purpose:    Tail log files and forward to ULPF API via HTTP
+# Security:   Runs as default fluent-bit user (non-root in official image)
+# =============================================================================
+
+FROM fluent/fluent-bit:3.2
+
+LABEL maintainer="ULPF Framework Team" \
+      description="Fluent Bit log collector for ULPF pipeline" \
+      version="0.1.0"
+
+# Copy Docker-specific config (uses Docker DNS 'ulpf' instead of 127.0.0.1)
+COPY integrations/fluent-bit/fluent-bit.docker.conf /fluent-bit/etc/fluent-bit.conf
+COPY integrations/fluent-bit/parsers.conf /fluent-bit/etc/parsers.conf
+
+# Copy demo logs for immediate out-of-box testing
+COPY integrations/fluent-bit/demo-logs/ /fluent-bit/demo-logs/
+
+# Health check: Fluent Bit built-in HTTP monitoring API
+# Enable via config: [SERVICE] HTTP_Server On, HTTP_Listen 0.0.0.0, HTTP_Port 2020
+HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
+    CMD curl -f http://localhost:2020/api/v1/health || exit 1
+
+# Expose monitoring port
+EXPOSE 2020

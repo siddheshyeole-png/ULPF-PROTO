@@ -1,0 +1,96 @@
+{
+  "manifest_version": "1.0.0",
+  "source_repository": "https://github.com/logpai/loghub",
+  "license": "MIT / Public Research Datasets",
+  "datasets": [
+    {
+      "dataset_id": "openssh",
+      "name": "OpenSSH",
+      "category": "Authentication",
+      "log_type": "auth",
+      "format_hint": "syslog",
+      "sample_file": "datasets/samples/openssh.log",
+      "description": "OpenSSH server authentication logs capturing failed/accepted passwords and session lifecycle.",
+      "target_ocsf_class": "Authentication (3002)",
+      "representative_templates": [
+        "Failed password for invalid user <*> from <*> port <*> ssh2",
+        "Accepted publickey for <*> from <*> port <*> ssh2: <*>",
+        "pam_unix(sshd:session): session <*> for user <*>"
+      ]
+    },
+    {
+      "dataset_id": "linux",
+      "name": "Linux",
+      "category": "Operating System",
+      "log_type": "system",
+      "format_hint": "syslog",
+      "sample_file": "datasets/samples/linux.log",
+      "description": "Standard Linux syslog entries including CRON, PAM authentication, sudo, and kernel messages.",
+      "target_ocsf_class": "Authentication (3002) / System Activity",
+      "representative_templates": [
+        "CRON[<*>]: (root) CMD (<*>)",
+        "sshd(pam_unix)[<*>]: authentication failure; logname=<*> uid=<*>",
+        "sudo: <*> : TTY=<*> ; PWD=<*> ; USER=<*> ; COMMAND=<*>"
+      ]
+    },
+    {
+      "dataset_id": "apache",
+      "name": "Apache",
+      "category": "Web Server",
+      "log_type": "web",
+      "format_hint": "combined_log",
+      "sample_file": "datasets/samples/apache.log",
+      "description": "Apache HTTP web server access and error logs with status codes, paths, and user-agents.",
+      "target_ocsf_class": "HTTP Activity (4002) / Network Activity (4001)",
+      "representative_templates": [
+        "<*> - <*> [<*>] \"GET <*> HTTP/1.1\" <*> <*> \"<*>\" \"<*>\"",
+        "<*> - <*> [<*>] \"POST <*> HTTP/1.1\" <*> <*> \"<*>\" \"<*>\""
+      ]
+    },
+    {
+      "dataset_id": "hdfs",
+      "name": "HDFS",
+      "category": "Distributed Systems",
+      "log_type": "distributed",
+      "format_hint": "unstructured",
+      "sample_file": "datasets/samples/hdfs.log",
+      "description": "Hadoop Distributed File System DataNode and NameNode block replication and state transitions.",
+      "target_ocsf_class": "File Activity (1001) / System Activity",
+      "representative_templates": [
+        "Receiving block <*> src: <*> dest: <*>",
+        "PacketResponder <*> for block <*> terminating",
+        "BLOCK* NameSystem.addStoredBlock: blockMap updated: <*> is added to <*> size <*>"
+      ]
+    },
+    {
+      "dataset_id": "bgl",
+      "name": "BGL",
+      "category": "Supercomputer",
+      "log_type": "supercomputer",
+      "format_hint": "unstructured",
+      "sample_file": "datasets/samples/bgl.log",
+      "description": "Blue Gene/L supercomputer event logs containing hardware interrupts, RAS kernel alerts, and job stats.",
+      "target_ocsf_class": "System Activity",
+      "representative_templates": [
+        "RAS KERNEL INFO generating core.<*>",
+        "RAS KERNEL FATAL data storage interrupt",
+        "RAS KERNEL INFO CE sym <*>, at <*>, mask <*>"
+      ]
+    },
+    {
+      "dataset_id": "windows",
+      "name": "Windows",
+      "category": "Operating System",
+      "log_type": "os_events",
+      "format_hint": "json",
+      "sample_file": "datasets/samples/windows.log",
+      "description": "Windows Security (4624/4625 logon), System (7036 service), and Sysmon (Event 1 Process Create) logs.",
+      "target_ocsf_class": "Authentication (3002) / Process Activity (1007)",
+      "representative_templates": [
+        "EventID: 4624 / 4625 Logon Events",
+        "EventID: 7036 Service Control Manager",
+        "EventID: 1 Sysmon Process Create"
+      ]
+    }
+  ]
+}

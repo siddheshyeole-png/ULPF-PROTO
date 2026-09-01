@@ -1,0 +1,76 @@
+{
+  "source": "cli_test_device",
+  "vendor": "Cli_test_device",
+  "detected_format": "key_value",
+  "is_unstructured": false,
+  "drain3_template": null,
+  "upstream_source": "https://ulpf.local/sources/cli_test_device",
+  "version": "1.1.0",
+  "license": "Proprietary",
+  "provenance": "onboarding_approved_cli_test_device",
+  "mappings": [
+    {
+      "source_field": "src_ip",
+      "semantic_concept": "source_ip",
+      "ocsf_target": "src_endpoint.ip",
+      "confidence": 0.95,
+      "method": "onboarded_mapping"
+    },
+    {
+      "source_field": "src_port",
+      "semantic_concept": "source_port",
+      "ocsf_target": "src_endpoint.port",
+      "confidence": 0.95,
+      "method": "onboarded_mapping"
+    },
+    {
+      "source_field": "dst_ip",
+      "semantic_concept": "destination_ip",
+      "ocsf_target": "dst_endpoint.ip",
+      "confidence": 0.95,
+      "method": "onboarded_mapping"
+    },
+    {
+      "source_field": "dst_port",
+      "semantic_concept": "destination_port",
+      "ocsf_target": "dst_endpoint.port",
+      "confidence": 0.95,
+      "method": "onboarded_mapping"
+    },
+    {
+      "source_field": "proto",
+      "semantic_concept": "protocol",
+      "ocsf_target": "connection_info.protocol_name",
+      "confidence": 0.95,
+      "method": "onboarded_mapping"
+    },
+    {
+      "source_field": "action",
+      "semantic_concept": "action",
+      "ocsf_target": "activity_id",
+      "confidence": 1.0,
+      "method": "onboarded_mapping"
+    },
+    {
+      "source_field": "user",
+      "semantic_concept": "username",
+      "ocsf_target": "user.name",
+      "confidence": 0.95,
+      "method": "onboarded_mapping"
+    },
+    {
+      "source_field": "auth_type",
+      "semantic_concept": "authentication",
+      "ocsf_target": "is_mfa",
+      "confidence": 1.0,
+      "method": "onboarded_mapping"
+    },
+    {
+      "source_field": "status",
+      "semantic_concept": "action",
+      "ocsf_target": "activity_id",
+      "confidence": 1.0,
+      "method": "onboarded_mapping"
+    }
+  ]
+}

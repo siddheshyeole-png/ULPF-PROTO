@@ -1,0 +1,126 @@
+{
+  "version": "1.1.0",
+  "description": "ULPF Built-in Public Vendor Mapping Templates",
+  "mappings": [
+    {
+      "source": "paloalto_panos",
+      "vendor": "Palo Alto Networks",
+      "source_field": "src",
+      "semantic_concept": "source_ip",
+      "ocsf_target": "src_endpoint.ip",
+      "method": "public_template",
+      "confidence": 0.95,
+      "provenance": "paloalto_panos_template_v1"
+    },
+    {
+      "source": "paloalto_panos",
+      "vendor": "Palo Alto Networks",
+      "source_field": "dst",
+      "semantic_concept": "destination_ip",
+      "ocsf_target": "dst_endpoint.ip",
+      "method": "public_template",
+      "confidence": 0.95,
+      "provenance": "paloalto_panos_template_v1"
+    },
+    {
+      "source": "paloalto_panos",
+      "vendor": "Palo Alto Networks",
+      "source_field": "spt",
+      "semantic_concept": "source_port",
+      "ocsf_target": "src_endpoint.port",
+      "method": "public_template",
+      "confidence": 0.95,
+      "provenance": "paloalto_panos_template_v1"
+    },
+    {
+      "source": "paloalto_panos",
+      "vendor": "Palo Alto Networks",
+      "source_field": "dpt",
+      "semantic_concept": "destination_port",
+      "ocsf_target": "dst_endpoint.port",
+      "method": "public_template",
+      "confidence": 0.95,
+      "provenance": "paloalto_panos_template_v1"
+    },
+    {
+      "source": "paloalto_panos",
+      "vendor": "Palo Alto Networks",
+      "source_field": "proto",
+      "semantic_concept": "protocol",
+      "ocsf_target": "connection_info.protocol_name",
+      "method": "public_template",
+      "confidence": 0.95,
+      "provenance": "paloalto_panos_template_v1"
+    },
+    {
+      "source": "aws_cloudtrail",
+      "vendor": "Amazon Web Services",
+      "source_field": "userIdentity.userName",
+      "semantic_concept": "username",
+      "ocsf_target": "user.name",
+      "method": "public_template",
+      "confidence": 0.95,
+      "provenance": "aws_cloudtrail_template_v1"
+    },
+    {
+      "source": "aws_cloudtrail",
+      "vendor": "Amazon Web Services",
+      "source_field": "sourceIPAddress",
+      "semantic_concept": "source_ip",
+      "ocsf_target": "src_endpoint.ip",
+      "method": "public_template",
+      "confidence": 0.95,
+      "provenance": "aws_cloudtrail_template_v1"
+    },
+    {
+      "source": "aws_cloudtrail",
+      "vendor": "Amazon Web Services",
+      "source_field": "eventName",
+      "semantic_concept": "action",
+      "ocsf_target": "activity_id",
+      "method": "public_template",
+      "confidence": 0.95,
+      "provenance": "aws_cloudtrail_template_v1"
+    },
+    {
+      "source": "windows_security",
+      "vendor": "Microsoft",
+      "source_field": "TargetUserName",
+      "semantic_concept": "username",
+      "ocsf_target": "user.name",
+      "method": "public_template",
+      "confidence": 1.0,
+      "provenance": "windows_security_template_v1"
+    },
+    {
+      "source": "windows_security",
+      "vendor": "Microsoft",
+      "source_field": "IpAddress",
+      "semantic_concept": "source_ip",
+      "ocsf_target": "src_endpoint.ip",
+      "method": "public_template",
+      "confidence": 1.0,
+      "provenance": "windows_security_template_v1"
+    },
+    {
+      "source": "windows_security",
+      "vendor": "Microsoft",
+      "source_field": "IpPort",
+      "semantic_concept": "source_port",
+      "ocsf_target": "src_endpoint.port",
+      "method": "public_template",
+      "confidence": 1.0,
+      "provenance": "windows_security_template_v1"
+    },
+    {
+      "source": "windows_security",
+      "vendor": "Microsoft",
+      "source_field": "NewProcessName",
+      "semantic_concept": "process",
+      "ocsf_target": "process.name",
+      "method": "public_template",
+      "confidence": 1.0,
+      "provenance": "windows_security_template_v1"
+    }
+  ]
+}

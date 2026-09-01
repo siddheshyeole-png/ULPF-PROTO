@@ -1,0 +1,12 @@
+{
+  "source": "cli_test_json_device",
+  "vendor": "Cli_test_json_device",
+  "detected_format": "plain_text",
+  "is_unstructured": true,
+  "drain3_template": "<NUM>-08-31 22:30:15 [VENDOR-X-FIREWALL] src_ip=<IP> src_port=<NUM> dst_ip=<IP> dst_port=443 proto=TCP action=DENY user=jdoe policy_id=<NUM> session_id=<NUM> <NUM>-08-31 22:30:16 [VENDOR-X-FIREWALL] src_ip=<IP> src_port=<NUM> dst_ip=<IP> dst_port=80 proto=TCP action=ALLOW user=alice policy_id=<NUM> session_id=<NUM> <NUM>-08-31 22:30:18 [VENDOR-X-AUTH] auth_type=MFA status=SUCCESS user=admin src_ip=<IP> realm=corporate",
+  "upstream_source": "https://ulpf.local/sources/cli_test_json_device",
+  "version": "1.1.0",
+  "license": "Proprietary",
+  "provenance": "onboarding_approved_cli_test_json_device",
+  "mappings": []
+}

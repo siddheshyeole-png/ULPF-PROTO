@@ -1,0 +1,67 @@
+{
+  "source": "windows_security",
+  "vendor": "Microsoft",
+  "upstream_source": "https://github.com/ocsf/ocsf-schema/tree/main/mappings/windows",
+  "version": "1.1.0",
+  "license": "Apache-2.0",
+  "provenance": "ocsf_community_windows_mappings_v1.1.0",
+  "description": "OCSF mappings for Windows Security Event Log",
+  "mappings": [
+    {
+      "source_field": "TargetUserName",
+      "semantic_concept": "username",
+      "ocsf_target": "user.name",
+      "target_class_uid": 3002,
+      "confidence": 1.0,
+      "method": "public_template"
+    },
+    {
+      "source_field": "SubjectUserName",
+      "semantic_concept": "username",
+      "ocsf_target": "user.name",
+      "target_class_uid": 3002,
+      "confidence": 0.9,
+      "method": "public_template"
+    },
+    {
+      "source_field": "IpAddress",
+      "semantic_concept": "source_ip",
+      "ocsf_target": "src_endpoint.ip",
+      "target_class_uid": 3002,
+      "confidence": 1.0,
+      "method": "public_template"
+    },
+    {
+      "source_field": "IpPort",
+      "semantic_concept": "source_port",
+      "ocsf_target": "src_endpoint.port",
+      "target_class_uid": 3002,
+      "confidence": 1.0,
+      "method": "public_template"
+    },
+    {
+      "source_field": "NewProcessName",
+      "semantic_concept": "process",
+      "ocsf_target": "process.name",
+      "target_class_uid": 1007,
+      "confidence": 1.0,
+      "method": "public_template"
+    },
+    {
+      "source_field": "CommandLine",
+      "semantic_concept": "process",
+      "ocsf_target": "process.cmd_line",
+      "target_class_uid": 1007,
+      "confidence": 1.0,
+      "method": "public_template"
+    },
+    {
+      "source_field": "LogonType",
+      "semantic_concept": "authentication",
+      "ocsf_target": "is_mfa",
+      "target_class_uid": 3002,
+      "confidence": 0.95,
+      "method": "public_template"
+    }
+  ]
+}

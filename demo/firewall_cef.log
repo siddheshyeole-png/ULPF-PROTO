@@ -1,0 +1,3 @@
+CEF:0|CheckPoint|VPN-1|1.0|Logon|User Logon Succeeded|3|src=192.168.1.100 dst=10.0.0.1 spt=49152 dpt=443 suser=jdoe act=allow msg=VPN connection established
+CEF:0|CheckPoint|VPN-1|1.0|Drop|Firewall Packet Dropped|7|src=203.0.113.50 dst=10.0.0.1 spt=3389 dpt=3389 act=deny msg=Unauthorized RDP connection attempt
+CEF:0|PaloAlto|PAN-OS|10.0|TRAFFIC|End of Session|5|src=10.1.2.3 dst=93.184.216.34 spt=51234 dpt=80 proto=TCP act=allow msg=Standard HTTP web traffic

@@ -1,0 +1,57 @@
+{
+  "class_uid": 1001,
+  "category_uid": 1,
+  "name": "file_activity",
+  "caption": "File Activity",
+  "description": "File Activity events report creation, modification, deletion, and access to files.",
+  "version": "1.1.0",
+  "required_attributes": [
+    "class_uid",
+    "category_uid",
+    "activity_id",
+    "severity_id",
+    "time",
+    "type_uid",
+    "metadata"
+  ],
+  "attributes": {
+    "class_uid": { "type": "integer", "description": "Class identifier (1001)" },
+    "category_uid": { "type": "integer", "description": "Category identifier (1)" },
+    "activity_id": { "type": "integer", "description": "Activity identifier (1=Create, 2=Read, 3=Modify, 4=Delete, 99=Other, 0=Unknown)" },
+    "severity_id": { "type": "integer", "description": "Normalized severity" },
+    "time": { "type": "integer", "description": "Timestamp" },
+    "type_uid": { "type": "integer", "description": "Type UID (100101)" },
+    "metadata": { "type": "object" },
+    "file": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "path": { "type": "string" },
+        "size": { "type": "integer" },
+        "type": { "type": "string" }
+      }
+    },
+    "actor": {
+      "type": "object",
+      "properties": {
+        "user": { "type": "object" },
+        "process": { "type": "object" }
+      }
+    },
+    "user": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "uid": { "type": "string" }
+      }
+    },
+    "device": {
+      "type": "object",
+      "properties": {
+        "hostname": { "type": "string" },
+        "ip": { "type": "string" }
+      }
+    },
+    "unmapped": { "type": "object" }
+  }
+}

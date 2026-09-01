@@ -1,0 +1,34 @@
+{
+  "source": "cli_test_source",
+  "vendor": "Cli_test_source",
+  "detected_format": "json",
+  "is_unstructured": false,
+  "drain3_template": null,
+  "upstream_source": "https://ulpf.local/sources/cli_test_source",
+  "version": "1.1.0",
+  "license": "Proprietary",
+  "provenance": "onboarding_approved_cli_test_source",
+  "mappings": [
+    {
+      "source_field": "src_ip",
+      "semantic_concept": "source_ip",
+      "ocsf_target": "src_endpoint.ip",
+      "confidence": 0.95,
+      "method": "onboarded_mapping"
+    },
+    {
+      "source_field": "username",
+      "semantic_concept": "username",
+      "ocsf_target": "user.name",
+      "confidence": 0.95,
+      "method": "onboarded_mapping"
+    },
+    {
+      "source_field": "action",
+      "semantic_concept": "action",
+      "ocsf_target": "activity_id",
+      "confidence": 1.0,
+      "method": "onboarded_mapping"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+Jun 14 15:16:01 combo CRON[24580]: (root) CMD (/usr/lib64/sa/sa1 1 1)
+Jun 14 15:16:02 combo sshd(pam_unix)[24585]: authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=218.188.2.4
+Jun 14 15:16:05 combo sshd(pam_unix)[24585]: check pass; user unknown
+Jun 14 15:17:01 combo CRON[24590]: (root) CMD (/usr/lib64/sa/sa1 1 1)
+Jun 14 15:20:00 combo sudo:   secadmin : TTY=pts/0 ; PWD=/home/secadmin ; USER=root ; COMMAND=/bin/systemctl restart firewalld
+Jun 14 15:20:01 combo kernel: [ 4512.124] iptables: IN=eth0 OUT= MAC=00:16:3e:00:00:01:00:16:3e:00:00:02:08:00 SRC=198.51.100.4 DST=10.0.0.10 PROTO=TCP SPT=41234 DPT=22
+Jun 14 15:21:00 combo useradd[24610]: new group: name=deployer, GID=1002
+Jun 14 15:21:05 combo useradd[24610]: new user: name=deployer, UID=1002, GID=1002, home=/home/deployer, shell=/bin/bash

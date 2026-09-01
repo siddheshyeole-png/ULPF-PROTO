@@ -1,0 +1,76 @@
+{
+  "version": "1.0.0",
+  "project": "OSSEM Common Data Model (CDM)",
+  "fields": {
+    "src_ip": {
+      "name": "src_ip",
+      "description": "Source IP address of the communication or connection attempt",
+      "data_type": "ip",
+      "semantic_concept": "source_ip",
+      "aliases": ["src", "source_ip", "sourceAddress", "sourceIPAddress", "IpAddress"]
+    },
+    "dst_ip": {
+      "name": "dst_ip",
+      "description": "Destination IP address of the target server or endpoint",
+      "data_type": "ip",
+      "semantic_concept": "destination_ip",
+      "aliases": ["dst", "destination_ip", "destinationAddress", "dstIp"]
+    },
+    "src_port": {
+      "name": "src_port",
+      "description": "Source network port number (0-65535)",
+      "data_type": "integer",
+      "semantic_concept": "source_port",
+      "aliases": ["spt", "src_port", "sourcePort", "IpPort"]
+    },
+    "dst_port": {
+      "name": "dst_port",
+      "description": "Destination network port number (0-65535)",
+      "data_type": "integer",
+      "semantic_concept": "destination_port",
+      "aliases": ["dpt", "dst_port", "destinationPort"]
+    },
+    "user_name": {
+      "name": "user_name",
+      "description": "User account name involved in the security event or action",
+      "data_type": "string",
+      "semantic_concept": "username",
+      "aliases": ["user", "username", "userName", "TargetUserName", "SubjectUserName", "suser", "usrName"]
+    },
+    "process_name": {
+      "name": "process_name",
+      "description": "Name of the executable image or binary associated with the process",
+      "data_type": "string",
+      "semantic_concept": "process",
+      "aliases": ["process", "process_name", "app_name", "Image", "NewProcessName"]
+    },
+    "process_id": {
+      "name": "process_id",
+      "description": "Operating system process identifier (PID)",
+      "data_type": "integer",
+      "semantic_concept": "process",
+      "aliases": ["procid", "process_id", "ProcessId", "pid"]
+    },
+    "file_name": {
+      "name": "file_name",
+      "description": "Name or relative path of the file accessed or created",
+      "data_type": "string",
+      "semantic_concept": "file",
+      "aliases": ["file", "file_name", "filename", "TargetFilename"]
+    },
+    "logon_type": {
+      "name": "logon_type",
+      "description": "Numeric or textual classification of the authentication logon type",
+      "data_type": "string",
+      "semantic_concept": "authentication",
+      "aliases": ["LogonType", "logon_type", "auth_method"]
+    },
+    "network_protocol": {
+      "name": "network_protocol",
+      "description": "Transport or application layer communication protocol",
+      "data_type": "string",
+      "semantic_concept": "protocol",
+      "aliases": ["proto", "protocol", "transport"]
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "source": "vendor-x",
+  "vendor": "Vendor-x",
+  "detected_format": "syslog",
+  "is_unstructured": false,
+  "drain3_template": null,
+  "upstream_source": "https://ulpf.local/sources/vendor-x",
+  "version": "1.1.0",
+  "license": "Proprietary",
+  "provenance": "onboarding_approved_vendor-x",
+  "mappings": [
+    {
+      "source_field": "timestamp_raw",
+      "semantic_concept": "timestamp",
+      "ocsf_target": "time",
+      "confidence": 1.0,
+      "method": "onboarded_mapping"
+    },
+    {
+      "source_field": "hostname",
+      "semantic_concept": "device",
+      "ocsf_target": "device.hostname",
+      "confidence": 1.0,
+      "method": "onboarded_mapping"
+    },
+    {
+      "source_field": "app_name",
+      "semantic_concept": "process",
+      "ocsf_target": "process.name",
+      "confidence": 0.95,
+      "method": "onboarded_mapping"
+    },
+    {
+      "source_field": "process_id",
+      "semantic_concept": "process",
+      "ocsf_target": "process.name",
+      "confidence": 0.95,
+      "method": "onboarded_mapping"
+    }
+  ]
+}

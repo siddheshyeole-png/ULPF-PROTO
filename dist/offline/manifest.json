@@ -1,0 +1,47 @@
+{
+  "package": "ulpf-offline",
+  "version": "0.1.0",
+  "created": "2026-08-31T17:43:26.361871+00:00",
+  "python_requires": ">=3.12",
+  "contents": {
+    "wheels": [
+      "wheels\\ulpf-0.1.0-py3-none-any.whl"
+    ],
+    "schemas": [
+      "schemas\\mappings\\public_mappings.json",
+      "schemas\\ossem\\common_fields.json",
+      "schemas\\ossem\\sources\\linux_auditd.json",
+      "schemas\\ossem\\sources\\microsoft_sysmon.json",
+      "schemas\\ossem\\sources\\windows_security.json",
+      "schemas\\ocsf\\v1_1_0\\schema_info.json",
+      "schemas\\ocsf\\v1_1_0\\classes\\authentication_3002.json",
+      "schemas\\ocsf\\v1_1_0\\classes\\file_activity_1001.json",
+      "schemas\\ocsf\\v1_1_0\\classes\\network_activity_4001.json",
+      "schemas\\ocsf\\v1_1_0\\classes\\process_activity_1007.json",
+      "schemas\\mappings\\cloud\\aws_cloudtrail.json",
+      "schemas\\mappings\\cloud\\azure_activity.json",
+      "schemas\\mappings\\cloud\\gcp_audit.json",
+      "schemas\\mappings\\linux\\linux_auditd.json",
+      "schemas\\mappings\\sources\\cli_test_device.json",
+      "schemas\\mappings\\sources\\cli_test_json_device.json",
+      "schemas\\mappings\\sources\\cli_test_source.json",
+      "schemas\\mappings\\sources\\vendor-test.json",
+      "schemas\\mappings\\sources\\vendor-x.json",
+      "schemas\\mappings\\suricata\\suricata_eve.json",
+      "schemas\\mappings\\sysmon\\microsoft_sysmon.json",
+      "schemas\\mappings\\windows\\windows_security.json",
+      "schemas\\mappings\\zeek\\zeek_network.json"
+    ],
+    "datasets": [
+      "datasets\\samples\\apache.log",
+      "datasets\\samples\\bgl.log",
+      "datasets\\samples\\hdfs.log",
+      "datasets\\samples\\linux.log",
+      "datasets\\samples\\openssh.log",
+      "datasets\\samples\\unknown.log",
+      "datasets\\samples\\windows.log"
+    ]
+  },
+  "air_gap_ready": true,
+  "network_required": false
+}

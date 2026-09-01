@@ -1,0 +1,62 @@
+{
+  "class_uid": 4001,
+  "category_uid": 4,
+  "name": "network_activity",
+  "caption": "Network Activity",
+  "description": "Network Activity events report network connection attempts, traffic flows, and firewall events.",
+  "version": "1.1.0",
+  "required_attributes": [
+    "class_uid",
+    "category_uid",
+    "activity_id",
+    "severity_id",
+    "time",
+    "type_uid",
+    "metadata"
+  ],
+  "attributes": {
+    "class_uid": { "type": "integer", "description": "Class identifier (4001)" },
+    "category_uid": { "type": "integer", "description": "Category identifier (4)" },
+    "activity_id": { "type": "integer", "description": "Activity identifier (1=Open, 2=Close, 3=Traffic/Flow, 99=Other, 0=Unknown)" },
+    "severity_id": { "type": "integer", "description": "Normalized severity (1=Info, 2=Low, 3=Medium, 4=High, 5=Critical, 0=Unknown)" },
+    "status_id": { "type": "integer", "description": "Result status (1=Success, 2=Failure, 99=Other, 0=Unknown)" },
+    "disposition_id": { "type": "integer", "description": "Action disposition (1=Allowed, 2=Blocked, 3=Dropped, 0=Unknown)" },
+    "time": { "type": "integer", "description": "Event timestamp in milliseconds or seconds since epoch" },
+    "type_uid": { "type": "integer", "description": "Combined type UID (e.g. 400101)" },
+    "metadata": { "type": "object", "description": "Event metadata" },
+    "src_endpoint": {
+      "type": "object",
+      "properties": {
+        "ip": { "type": "string" },
+        "port": { "type": "integer" },
+        "hostname": { "type": "string" }
+      }
+    },
+    "dst_endpoint": {
+      "type": "object",
+      "properties": {
+        "ip": { "type": "string" },
+        "port": { "type": "integer" },
+        "hostname": { "type": "string" }
+      }
+    },
+    "connection_info": {
+      "type": "object",
+      "properties": {
+        "protocol_name": { "type": "string" },
+        "protocol_num": { "type": "integer" },
+        "direction": { "type": "string" }
+      }
+    },
+    "traffic": {
+      "type": "object",
+      "properties": {
+        "bytes_in": { "type": "integer" },
+        "bytes_out": { "type": "integer" },
+        "packets_in": { "type": "integer" },
+        "packets_out": { "type": "integer" }
+      }
+    },
+    "unmapped": { "type": "object", "description": "Lossless storage of vendor attributes" }
+  }
+}

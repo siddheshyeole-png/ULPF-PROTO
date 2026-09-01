@@ -1,0 +1,10 @@
+Dec 10 06:55:46 server sshd[24200]: Failed password for invalid user admin from 192.168.1.100 port 44322 ssh2
+Dec 10 06:55:48 server sshd[24200]: Failed password for invalid user admin from 192.168.1.100 port 44322 ssh2
+Dec 10 06:55:50 server sshd[24200]: Received disconnect from 192.168.1.100: 11: Bye Bye [preauth]
+Dec 10 07:00:12 server sshd[24215]: Accepted publickey for secops from 10.0.0.50 port 51234 ssh2: RSA SHA256:abcd1234efgh5678
+Dec 10 07:00:15 server sshd[24215]: pam_unix(sshd:session): session opened for user secops by (uid=0)
+Dec 10 07:15:22 server sshd[24215]: pam_unix(sshd:session): session closed for user secops
+Dec 10 08:22:01 server sshd[24300]: Invalid user guest from 203.0.113.88 port 38912
+Dec 10 08:22:02 server sshd[24300]: Failed password for invalid user guest from 203.0.113.88 port 38912 ssh2
+Dec 10 08:22:05 server sshd[24300]: Connection closed by 203.0.113.88 port 38912 [preauth]
+Dec 10 09:10:00 server sshd[24450]: Accepted password for developer from 192.168.1.200 port 49112 ssh2

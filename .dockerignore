@@ -1,0 +1,52 @@
+# Version control
+.git
+.gitignore
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Testing
+.pytest_cache/
+htmlcov/
+.coverage
+test_cli_temp.duckdb
+
+# DuckDB runtime databases (mounted as volumes instead)
+*.duckdb
+*.duckdb.wal
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+Dockerfile*
+docker-compose*.yml
+.dockerignore
+
+# Docs (not needed in runtime image)
+docs/
+
+# Exported artifacts
+exported_*.ndjson
+unknown.log
+
+# ULPF local state
+.ulpf/
+
+# Node (if any)
+node_modules/

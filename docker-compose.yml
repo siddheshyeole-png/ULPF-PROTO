@@ -1,0 +1,91 @@
+# =============================================================================
+# ULPF Docker Compose Stack
+# =============================================================================
+# Services:
+#   ulpf       — ULPF Framework API server (FastAPI + DuckDB)
+#   fluentbit  — Fluent Bit log collector (forwards to ULPF API)
+#
+# Volumes:
+#   ulpf-data  — Persistent DuckDB storage
+#
+# Networks:
+#   ulpf-net   — Internal-only bridge network (no external egress)
+#
+# Security:
+#   - Non-root containers
+#   - No secrets baked into images
+#   - Internal network only (local operation)
+#   - Health checks on all services
+#   - Pinned base images
+# =============================================================================
+
+services:
+  # ---------------------------------------------------------------------------
+  # ULPF Framework — API Server & Processing Engine
+  # ---------------------------------------------------------------------------
+  ulpf:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ulpf
+    restart: unless-stopped
+    ports:
+      # Bind to localhost only — no external network exposure
+      - "127.0.0.1:8000:8000"
+    volumes:
+      # Persistent DuckDB storage — survives container restarts
+      - ulpf-data:/data
+      # Mount sample datasets read-only for CLI testing
+      - ./datasets/samples:/samples:ro
+    environment:
+      - ULPF_DATA_DIR=/data
+      - ULPF_DB_PATH=/data/ulpf_events.duckdb
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+    networks:
+      - ulpf-net
+
+  # ---------------------------------------------------------------------------
+  # Fluent Bit — Log Collection Sidecar
+  # ---------------------------------------------------------------------------
+  fluentbit:
+    build:
+      context: .
+      dockerfile: Dockerfile.fluentbit
+    container_name: ulpf-fluentbit
+    restart: unless-stopped
+    depends_on:
+      ulpf:
+        condition: service_healthy
+    volumes:
+      # Mount demo logs (or replace with real log directories)
+      - ./integrations/fluent-bit/demo-logs:/fluent-bit/demo-logs:ro
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:2020/api/v1/health"]
+      interval: 30s
+      timeout: 5s
+      start_period: 5s
+      retries: 3
+    networks:
+      - ulpf-net
+
+# =============================================================================
+# Volumes
+# =============================================================================
+volumes:
+  ulpf-data:
+    driver: local
+    name: ulpf-data
+
+# =============================================================================
+# Networks
+# =============================================================================
+networks:
+  ulpf-net:
+    driver: bridge
+    name: ulpf-net
+

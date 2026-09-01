@@ -1,0 +1,52 @@
+{
+  "source_name": "microsoft_sysmon",
+  "display_name": "Microsoft Sysmon (System Monitor)",
+  "platform": "windows",
+  "category": "endpoint",
+  "description": "OSSEM DDM mappings for Microsoft Sysmon Event IDs and attributes",
+  "events": {
+    "1": {
+      "event_id": 1,
+      "event_name": "Process Create",
+      "event_family": "process_creation",
+      "category": "process",
+      "description": "Process Create event provides extended information about a newly created process",
+      "fields": {
+        "Image": { "ossem_field": "process_path", "meaning": "Full path of the process executable", "concept": "process" },
+        "CommandLine": { "ossem_field": "process_command_line", "meaning": "Command line used to execute the process", "concept": "process" },
+        "ProcessId": { "ossem_field": "process_id", "meaning": "Process identifier", "concept": "process" },
+        "User": { "ossem_field": "user_name", "meaning": "Account that created the process", "concept": "username" },
+        "ParentImage": { "ossem_field": "parent_process_path", "meaning": "Full path of the parent process executable", "concept": "process" },
+        "CurrentDirectory": { "ossem_field": "process_working_dir", "meaning": "Working directory of process", "concept": "file" }
+      }
+    },
+    "3": {
+      "event_id": 3,
+      "event_name": "Network Connection",
+      "event_family": "network_connection",
+      "category": "network",
+      "description": "Network connection detected on the machine",
+      "fields": {
+        "SourceIp": { "ossem_field": "src_ip", "meaning": "Source IP address", "concept": "source_ip" },
+        "SourcePort": { "ossem_field": "src_port", "meaning": "Source port number", "concept": "source_port" },
+        "DestinationIp": { "ossem_field": "dst_ip", "meaning": "Destination IP address", "concept": "destination_ip" },
+        "DestinationPort": { "ossem_field": "dst_port", "meaning": "Destination port number", "concept": "destination_port" },
+        "Protocol": { "ossem_field": "network_protocol", "meaning": "Communication protocol", "concept": "protocol" },
+        "Image": { "ossem_field": "process_path", "meaning": "Process making network connection", "concept": "process" },
+        "User": { "ossem_field": "user_name", "meaning": "User account owner of connection", "concept": "username" }
+      }
+    },
+    "11": {
+      "event_id": 11,
+      "event_name": "File Create",
+      "event_family": "file_creation",
+      "category": "file",
+      "description": "File create operations logged when a file is created or overwritten",
+      "fields": {
+        "TargetFilename": { "ossem_field": "file_name", "meaning": "Full path of the created/overwritten file", "concept": "file" },
+        "Image": { "ossem_field": "process_path", "meaning": "Process that created the file", "concept": "process" },
+        "CreationUtcTime": { "ossem_field": "file_creation_time", "meaning": "UTC file creation timestamp", "concept": "timestamp" }
+      }
+    }
+  }
+}

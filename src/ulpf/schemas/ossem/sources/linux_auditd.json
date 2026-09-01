@@ -1,0 +1,51 @@
+{
+  "source_name": "linux_auditd",
+  "display_name": "Linux Auditd & Syslog Security Events",
+  "platform": "linux",
+  "category": "host",
+  "description": "OSSEM DDM mappings for Linux Audit daemon record types and Syslog security records",
+  "events": {
+    "SYSCALL": {
+      "event_id": "SYSCALL",
+      "event_name": "System Call Execution",
+      "event_family": "process_execution",
+      "category": "process",
+      "description": "System call invocation logged by the Linux audit daemon",
+      "fields": {
+        "exe": { "ossem_field": "process_path", "meaning": "Full path of the executed binary", "concept": "process" },
+        "comm": { "ossem_field": "process_name", "meaning": "Command or process name", "concept": "process" },
+        "pid": { "ossem_field": "process_id", "meaning": "Linux process identifier", "concept": "process" },
+        "ppid": { "ossem_field": "parent_process_id", "meaning": "Parent process identifier", "concept": "process" },
+        "uid": { "ossem_field": "user_id", "meaning": "User ID of process owner", "concept": "username" },
+        "auid": { "ossem_field": "audit_user_id", "meaning": "Audit login UID of user", "concept": "username" },
+        "success": { "ossem_field": "syscall_success", "meaning": "Whether syscall succeeded (yes/no)", "concept": "action" }
+      }
+    },
+    "USER_LOGIN": {
+      "event_id": "USER_LOGIN",
+      "event_name": "User Login",
+      "event_family": "logon",
+      "category": "authentication",
+      "description": "User login attempt recorded by auditd / PAM",
+      "fields": {
+        "acct": { "ossem_field": "user_name", "meaning": "Account name attempting logon", "concept": "username" },
+        "addr": { "ossem_field": "src_ip", "meaning": "Remote network address of client", "concept": "source_ip" },
+        "hostname": { "ossem_field": "src_host_name", "meaning": "Remote hostname of client", "concept": "device" },
+        "res": { "ossem_field": "logon_result", "meaning": "Result status of logon attempt (success/failed)", "concept": "action" }
+      }
+    },
+    "SSHD_AUTH": {
+      "event_id": "SSHD_AUTH",
+      "event_name": "OpenSSH Authentication",
+      "event_family": "logon",
+      "category": "authentication",
+      "description": "OpenSSH daemon authentication event from syslog",
+      "fields": {
+        "user": { "ossem_field": "user_name", "meaning": "SSH user account authenticating", "concept": "username" },
+        "src_ip": { "ossem_field": "src_ip", "meaning": "SSH client IP address", "concept": "source_ip" },
+        "port": { "ossem_field": "src_port", "meaning": "SSH client ephemeral port", "concept": "source_port" },
+        "auth_method": { "ossem_field": "logon_type", "meaning": "Authentication method (publickey, password)", "concept": "authentication" }
+      }
+    }
+  }
+}

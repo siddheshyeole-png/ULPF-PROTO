@@ -1,0 +1,4 @@
+{"EventID": 4624, "TimeCreated": "2026-08-31T12:00:00Z", "Channel": "Security", "TargetUserName": "admin", "TargetDomainName": "CORP", "LogonType": 2, "IpAddress": "192.168.1.50", "IpPort": 51234, "Status": "0x0"}
+{"EventID": 4625, "TimeCreated": "2026-08-31T12:00:05Z", "Channel": "Security", "TargetUserName": "attacker", "TargetDomainName": "CORP", "LogonType": 3, "IpAddress": "203.0.113.15", "IpPort": 41200, "Status": "0xC000006D"}
+{"EventID": 7036, "TimeCreated": "2026-08-31T12:00:10Z", "Channel": "System", "Provider": "Service Control Manager", "param1": "Windows Defender Antivirus Service", "param2": "running"}
+{"EventID": 1, "TimeCreated": "2026-08-31T12:00:15Z", "Channel": "Microsoft-Windows-Sysmon/Operational", "Image": "C:\\Windows\\System32\\cmd.exe", "CommandLine": "cmd.exe /c whoami", "User": "CORP\\admin", "ParentImage": "C:\\Windows\\explorer.exe"}

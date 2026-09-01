@@ -1,0 +1,38 @@
+{
+  "report_id": "925309b1-2de8-4fe2-944b-2ff02d5e7078",
+  "total_events": 10,
+  "total_processing_time_ms": 2990.1,
+  "overall_throughput_eps": 3.34,
+  "overall_parsing_rate": 100.0,
+  "overall_semantic_rate": 100.0,
+  "overall_ocsf_rate": 100.0,
+  "overall_traceability_rate": 100.0,
+  "dataset_metrics": [
+    {
+      "dataset_id": "openssh",
+      "name": "OpenSSH",
+      "event_count": 10,
+      "unique_templates": 1,
+      "parsing_success_count": 10,
+      "parsing_success_rate": 100.0,
+      "semantic_mapping_success_count": 10,
+      "semantic_mapping_success_rate": 100.0,
+      "ocsf_validation_success_count": 10,
+      "ocsf_validation_success_rate": 100.0,
+      "traceability_count": 10,
+      "traceability_rate": 100.0,
+      "processing_time_ms": 2989.87,
+      "throughput_eps": 3.34,
+      "detected_formats": {
+        "syslog": 10
+      }
+    }
+  ],
+  "environment_info": {
+    "python_version": "3.13.2",
+    "os_platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+    "duckdb_version": "1.5.5"
+  },
+  "created_at": "2026-09-01T06:53:49.902112Z"
+}

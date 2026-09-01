@@ -1,0 +1,63 @@
+{
+  "class_uid": 3002,
+  "category_uid": 3,
+  "name": "authentication",
+  "caption": "Authentication",
+  "description": "Authentication events report attempts to authenticate a user or system identity.",
+  "version": "1.1.0",
+  "required_attributes": [
+    "class_uid",
+    "category_uid",
+    "activity_id",
+    "severity_id",
+    "time",
+    "type_uid",
+    "metadata"
+  ],
+  "attributes": {
+    "class_uid": { "type": "integer", "description": "Class identifier (3002)" },
+    "category_uid": { "type": "integer", "description": "Category identifier (3)" },
+    "activity_id": { "type": "integer", "description": "Activity identifier (1=Logon, 2=Logoff, 99=Other, 0=Unknown)" },
+    "severity_id": { "type": "integer", "description": "Normalized severity (1=Info, 2=Low, 3=Medium, 4=High, 5=Critical, 0=Unknown)" },
+    "status_id": { "type": "integer", "description": "Result status (1=Success, 2=Failure, 99=Other, 0=Unknown)" },
+    "time": { "type": "integer", "description": "Event timestamp in milliseconds or seconds since epoch" },
+    "type_uid": { "type": "integer", "description": "Combined type UID (e.g. 300201 for Logon)" },
+    "metadata": { "type": "object", "description": "Event metadata including version and original product details" },
+    "user": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "uid": { "type": "string" },
+        "domain": { "type": "string" },
+        "type": { "type": "string" }
+      }
+    },
+    "src_endpoint": {
+      "type": "object",
+      "properties": {
+        "ip": { "type": "string" },
+        "port": { "type": "integer" },
+        "hostname": { "type": "string" }
+      }
+    },
+    "dst_endpoint": {
+      "type": "object",
+      "properties": {
+        "ip": { "type": "string" },
+        "port": { "type": "integer" },
+        "hostname": { "type": "string" }
+      }
+    },
+    "auth_protocol": { "type": "string", "description": "Protocol used for authentication (e.g. NTLM, Kerberos, SSH)" },
+    "is_mfa": { "type": "boolean", "description": "Whether multi-factor authentication was used" },
+    "logon_type": { "type": "string", "description": "Logon type classification" },
+    "device": {
+      "type": "object",
+      "properties": {
+        "hostname": { "type": "string" },
+        "ip": { "type": "string" }
+      }
+    },
+    "unmapped": { "type": "object", "description": "Lossless storage of vendor attributes not mapped to schema" }
+  }
+}

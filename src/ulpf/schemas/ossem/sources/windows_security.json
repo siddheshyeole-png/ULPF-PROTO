@@ -1,0 +1,64 @@
+{
+  "source_name": "windows_security",
+  "display_name": "Microsoft Windows Security Event Log",
+  "platform": "windows",
+  "category": "host",
+  "description": "OSSEM DDM mappings for Windows Security Event IDs and EventData fields",
+  "events": {
+    "4624": {
+      "event_id": 4624,
+      "event_name": "Logon",
+      "event_family": "logon",
+      "category": "authentication",
+      "description": "An account was successfully logged on to the system",
+      "fields": {
+        "TargetUserName": { "ossem_field": "user_name", "meaning": "Account name that successfully authenticated", "concept": "username" },
+        "TargetDomainName": { "ossem_field": "user_domain", "meaning": "Domain of the authenticated account", "concept": "device" },
+        "IpAddress": { "ossem_field": "src_ip", "meaning": "Source IP address of logon request", "concept": "source_ip" },
+        "IpPort": { "ossem_field": "src_port", "meaning": "Source TCP port of logon request", "concept": "source_port" },
+        "LogonType": { "ossem_field": "logon_type", "meaning": "Logon method (2=Interactive, 3=Network, 10=RemoteInteractive)", "concept": "authentication" },
+        "LogonProcessName": { "ossem_field": "logon_process", "meaning": "Name of the trusted logon provider", "concept": "process" },
+        "AuthenticationPackageName": { "ossem_field": "auth_package", "meaning": "Authentication protocol used (NTLM, Kerberos)", "concept": "protocol" }
+      }
+    },
+    "4625": {
+      "event_id": 4625,
+      "event_name": "Logon Failed",
+      "event_family": "logon_failed",
+      "category": "authentication",
+      "description": "An account failed to log on",
+      "fields": {
+        "TargetUserName": { "ossem_field": "user_name", "meaning": "Account name attempting authentication", "concept": "username" },
+        "IpAddress": { "ossem_field": "src_ip", "meaning": "Source IP address of failed attempt", "concept": "source_ip" },
+        "IpPort": { "ossem_field": "src_port", "meaning": "Source port of failed attempt", "concept": "source_port" },
+        "Status": { "ossem_field": "error_code", "meaning": "NTSTATUS failure error code", "concept": "severity" },
+        "SubStatus": { "ossem_field": "sub_error_code", "meaning": "Sub-status failure reason", "concept": "severity" }
+      }
+    },
+    "4688": {
+      "event_id": 4688,
+      "event_name": "Process Creation",
+      "event_family": "process_creation",
+      "category": "process",
+      "description": "A new process has been spawned or executed",
+      "fields": {
+        "NewProcessName": { "ossem_field": "process_name", "meaning": "Full path of executable that was launched", "concept": "process" },
+        "NewProcessId": { "ossem_field": "process_id", "meaning": "Process ID of the spawned process", "concept": "process" },
+        "CommandLine": { "ossem_field": "process_command_line", "meaning": "CLI arguments passed to the process", "concept": "process" },
+        "ParentProcessName": { "ossem_field": "parent_process_name", "meaning": "Executable path of the parent launcher", "concept": "process" },
+        "SubjectUserName": { "ossem_field": "user_name", "meaning": "User account that launched the process", "concept": "username" }
+      }
+    },
+    "4672": {
+      "event_id": 4672,
+      "event_name": "Special Privileges Assigned",
+      "event_family": "privilege_escalation",
+      "category": "authentication",
+      "description": "Special administrative privileges assigned to new logon",
+      "fields": {
+        "SubjectUserName": { "ossem_field": "user_name", "meaning": "Administrator account assigned privileges", "concept": "username" },
+        "PrivilegeList": { "ossem_field": "privileges", "meaning": "List of user rights enabled", "concept": "action" }
+      }
+    }
+  }
+}

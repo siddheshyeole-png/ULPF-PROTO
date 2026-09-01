@@ -1,0 +1,35 @@
+{
+  "source": "gcp_audit",
+  "vendor": "Google Cloud Platform",
+  "upstream_source": "https://github.com/ocsf/ocsf-schema/tree/main/mappings/gcp",
+  "version": "1.1.0",
+  "license": "Apache-2.0",
+  "provenance": "ocsf_gcp_audit_mappings_v1.1.0",
+  "description": "OCSF mappings for Google Cloud Platform Cloud Audit Logs",
+  "mappings": [
+    {
+      "source_field": "protoPayload.authenticationInfo.principalEmail",
+      "semantic_concept": "username",
+      "ocsf_target": "user.name",
+      "target_class_uid": 3002,
+      "confidence": 1.0,
+      "method": "public_template"
+    },
+    {
+      "source_field": "protoPayload.requestMetadata.callerIp",
+      "semantic_concept": "source_ip",
+      "ocsf_target": "src_endpoint.ip",
+      "target_class_uid": 3002,
+      "confidence": 1.0,
+      "method": "public_template"
+    },
+    {
+      "source_field": "protoPayload.methodName",
+      "semantic_concept": "action",
+      "ocsf_target": "activity_id",
+      "target_class_uid": 3002,
+      "confidence": 0.95,
+      "method": "public_template"
+    }
+  ]
+}

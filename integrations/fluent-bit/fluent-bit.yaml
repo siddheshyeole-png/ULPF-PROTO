@@ -1,0 +1,37 @@
+service:
+  flush: 1
+  daemon: off
+  log_level: info
+  parsers_file: parsers.conf
+
+pipeline:
+  inputs:
+    - name: tail
+      tag: ulpf.auth
+      path: ./demo-logs/auth.log
+      read_from_head: true
+      refresh_interval: 2
+
+    - name: tail
+      tag: ulpf.network
+      path: ./demo-logs/network.log
+      read_from_head: true
+      refresh_interval: 2
+
+    - name: tail
+      tag: ulpf.system
+      path: ./demo-logs/system.log
+      read_from_head: true
+      refresh_interval: 2
+
+  outputs:
+    - name: http
+      match: ulpf.*
+      host: 127.0.0.1
+      port: 8000
+      uri: /api/v1/ingest
+      format: json
+      header:
+        - Content-Type application/json
+        - X-Source-Collector fluent-bit
+      retry_limit: 3

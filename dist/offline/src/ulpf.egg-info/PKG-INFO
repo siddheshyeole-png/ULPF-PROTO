@@ -1,0 +1,123 @@
+Metadata-Version: 2.4
+Name: ulpf
+Version: 0.1.0
+Summary: ULPF — Universal Log Pre-processing Framework
+Author: ULPF Framework Team
+License: Apache-2.0
+Classifier: Development Status :: 3 - Alpha
+Classifier: Intended Audience :: Developers
+Classifier: Intended Audience :: Information Technology
+Classifier: Intended Audience :: System Administrators
+Classifier: License :: OSI Approved :: Apache Software License
+Classifier: Operating System :: OS Independent
+Classifier: Programming Language :: Python :: 3
+Classifier: Programming Language :: Python :: 3.12
+Classifier: Programming Language :: Python :: 3.13
+Classifier: Programming Language :: Python :: 3.14
+Classifier: Topic :: Security
+Classifier: Topic :: System :: Logging
+Classifier: Topic :: System :: Systems Administration
+Requires-Python: >=3.12
+Description-Content-Type: text/markdown
+Requires-Dist: pydantic>=2.5.0
+Requires-Dist: pydantic-settings>=2.0.0
+Requires-Dist: duckdb>=1.0.0
+Requires-Dist: typer>=0.12.0
+Requires-Dist: rich>=13.0.0
+Requires-Dist: pyyaml>=6.0.0
+Provides-Extra: dev
+Requires-Dist: pytest>=8.0.0; extra == "dev"
+Requires-Dist: pytest-asyncio>=0.23.0; extra == "dev"
+Requires-Dist: fastapi>=0.110.0; extra == "dev"
+Requires-Dist: uvicorn>=0.28.0; extra == "dev"
+Requires-Dist: drain3>=0.9.11; extra == "dev"
+Provides-Extra: api
+Requires-Dist: fastapi>=0.110.0; extra == "api"
+Requires-Dist: uvicorn>=0.28.0; extra == "api"
+Provides-Extra: drain
+Requires-Dist: drain3>=0.9.11; extra == "drain"
+
+# ULPF — Universal Log Pre-processing Framework
+
+[![Python Version](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://www.python.org/downloads/)
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
+
+ULPF is a modular, high-performance cybersecurity log pre-processing framework designed to ingest, classify, parse, normalize, and validate heterogeneous security logs into structured OCSF (Open Cybersecurity Schema Framework) events with lossless raw preservation and full transformation lineage.
+
+---
+
+## Core Principles
+
+1. **The Framework is the Product**: Core functionality is accessible directly via Python SDK, CLI, and REST APIs without requiring a web browser.
+2. **Offline & Air-gapped Execution**: Operates with local embedded storage (DuckDB) and local schema/knowledge repositories without internet dependencies.
+3. **Lossless Raw Preservation & Integrity**: Raw log payloads are cryptographically hashed (SHA-256) and preserved alongside transformation lineage.
+4. **Target Schema Alignment**: Aligns with the OCSF security schema and OSSEM knowledge baseline.
+
+---
+
+## Architecture Flow
+
+```
+Input Adapter
+    │
+    ▼
+Format Detector
+    │
+    ▼
+Parser Registry ──► Parser
+    │
+    ▼
+Semantic Event Model
+    │
+    ▼
+Mapping Engine ──► OCSF Schema
+    │
+    ▼
+Validation
+    │
+    ├─► Raw Storage (DuckDB / Lossless & SHA-256)
+    ├─► Normalized Storage (DuckDB / OCSF Events)
+    ├─► Lineage & Audit Trail
+    │
+    ▼
+Output Adapter
+```
+
+---
+
+## Quick Start
+
+### Installation
+
+```bash
+# Clone the repository
+git clone <repo-url>
+cd ULPF-FRAMEWORK
+
+# Install in editable mode
+pip install -e .
+```
+
+### CLI Commands
+
+```bash
+# Display CLI help
+ulpf --help
+
+# Display version information
+ulpf version
+
+# Run system environment & dependency diagnostics
+ulpf doctor
+
+# Run doctor with JSON output
+ulpf doctor --json
+```
+
+---
+
+## Running Tests
+
+```bash
+python -m pytest tests/ -v
+```

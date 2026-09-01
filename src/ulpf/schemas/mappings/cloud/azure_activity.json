@@ -1,0 +1,35 @@
+{
+  "source": "azure_activity",
+  "vendor": "Microsoft Azure",
+  "upstream_source": "https://github.com/ocsf/ocsf-schema/tree/main/mappings/azure",
+  "version": "1.1.0",
+  "license": "Apache-2.0",
+  "provenance": "ocsf_azure_activity_mappings_v1.1.0",
+  "description": "OCSF mappings for Microsoft Azure Activity Log events",
+  "mappings": [
+    {
+      "source_field": "caller",
+      "semantic_concept": "username",
+      "ocsf_target": "user.name",
+      "target_class_uid": 3002,
+      "confidence": 1.0,
+      "method": "public_template"
+    },
+    {
+      "source_field": "callerIpAddress",
+      "semantic_concept": "source_ip",
+      "ocsf_target": "src_endpoint.ip",
+      "target_class_uid": 3002,
+      "confidence": 1.0,
+      "method": "public_template"
+    },
+    {
+      "source_field": "operationName.value",
+      "semantic_concept": "action",
+      "ocsf_target": "activity_id",
+      "target_class_uid": 3002,
+      "confidence": 0.95,
+      "method": "public_template"
+    }
+  ]
+}
