@@ -117,6 +117,11 @@ class ProcessingResult(BaseModel):
     )
 
     @property
+    def validation_result(self) -> ValidationResult | None:
+        """Compatibility property for validation."""
+        return self.validation
+
+    @property
     def event_ids(self) -> dict[str, str | None]:
         """Dictionary of all event identifiers across the processing lifecycle."""
         return {

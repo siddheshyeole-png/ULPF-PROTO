@@ -1,0 +1,54 @@
+{
+  "class_uid": 2001,
+  "category_uid": 2,
+  "name": "security_finding",
+  "caption": "Security Finding",
+  "description": "Security Finding events report alerts, detections, blocked attacks, IDS/IPS events, and security violations.",
+  "version": "1.1.0",
+  "required_attributes": [
+    "class_uid",
+    "category_uid",
+    "activity_id",
+    "severity_id",
+    "time",
+    "type_uid",
+    "metadata"
+  ],
+  "attributes": {
+    "class_uid": { "type": "integer", "description": "Class identifier (2001)" },
+    "category_uid": { "type": "integer", "description": "Category identifier (2)" },
+    "activity_id": { "type": "integer", "description": "Activity identifier (1=Detection, 2=Violation, 99=Other, 0=Unknown)" },
+    "severity_id": { "type": "integer", "description": "Normalized severity (1=Info, 2=Low, 3=Medium, 4=High, 5=Critical, 0=Unknown)" },
+    "status_id": { "type": "integer", "description": "Result status (1=Success, 2=Failure, 99=Other, 0=Unknown)" },
+    "disposition_id": { "type": "integer", "description": "Action taken (1=Allowed, 2=Blocked, 3=Quarantined, 99=Other)" },
+    "time": { "type": "integer", "description": "Event timestamp in milliseconds or seconds since epoch" },
+    "type_uid": { "type": "integer", "description": "Combined type UID (e.g. 200101 for Detection)" },
+    "metadata": { "type": "object", "description": "Event metadata including version and original product details" },
+    "finding": {
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "desc": { "type": "string" },
+        "uid": { "type": "string" },
+        "types": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "src_endpoint": {
+      "type": "object",
+      "properties": {
+        "ip": { "type": "string" },
+        "port": { "type": "integer" }
+      }
+    },
+    "dst_endpoint": {
+      "type": "object",
+      "properties": {
+        "ip": { "type": "string" },
+        "port": { "type": "integer" }
+      }
+    },
+    "message": { "type": "string", "description": "Security finding description" },
+    "raw_data": { "type": "string", "description": "Original raw event line" },
+    "unmapped": { "type": "object", "description": "Raw unmapped attributes" }
+  }
+}

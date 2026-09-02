@@ -261,6 +261,15 @@ class NormalizedEvent(BaseModel):
     unmapped_data: dict[str, Any] = Field(
         default_factory=dict, description="Fields from semantic event that could not be mapped"
     )
+    mapping_rules_applied: list[Any] = Field(
+        default_factory=list, description="List of mapping rules applied during normalization"
+    )
+    mapping_confidence: float = Field(
+        default=1.0, description="Overall mapping confidence score (0.0 - 1.0)"
+    )
+    metadata: dict[str, Any] = Field(
+        default_factory=dict, description="Processing and classification metadata"
+    )
     lineage: LineageRecord | None = Field(
         default=None, description="End-to-end transformation lineage audit record"
     )

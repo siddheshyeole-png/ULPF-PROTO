@@ -439,20 +439,47 @@ def generate_verification_pdf(
                 event_story.append(Paragraph("<i>No structured fields extracted</i>", value_style))
             event_story.append(Spacer(1, 4))
 
-            # --- Section C: SEMANTIC CLASSIFICATION ---
-            event_story.append(Paragraph("<b>SEMANTIC CLASSIFICATION</b>", label_style))
+            # --- Section C: SEMANTIC CLASSIFICATION & QUALITY ---
+            event_story.append(Paragraph("<b>SEMANTIC CLASSIFICATION & QUALITY SCORE</b>", label_style))
             sem = res.semantic_classification or {}
-            sem_cat = sem.get("category", "General Security Event")
-            sem_conf = sem.get("confidence", 1.0)
+            sem_cat = sem.get("domain") or sem.get("category") or "General Security Event"
+            sem_type = sem.get("event_type", "event_activity")
+            sem_conf = float(sem.get("confidence", 1.0))
             sem_meth = sem.get("method", "Deterministic Rules + OSSEM")
+
+            q_score_val = 90.0
+            q_level = "HIGH"
+            q_reasons = []
+            if report.event_qualities and idx <= len(report.event_qualities):
+                eq = report.event_qualities[idx - 1]
+                q_score_val = eq.score
+                q_level = eq.level
+                q_reasons = eq.reasons
+
+            level_colors = {
+                "HIGH": "#38A169",
+                "MEDIUM": "#D69E2E",
+                "LOW": "#E53E3E",
+                "VERY LOW": "#9B2C2C",
+            }
+            lvl_col = level_colors.get(q_level, "#38A169")
+
             sem_table_rows = [
                 [
-                    Paragraph(f"<b>Category:</b> {_escape_html(sem_cat)}", value_style),
-                    Paragraph(f"<b>Confidence:</b> {sem_conf:.2f}", value_style),
-                    Paragraph(f"<b>Method:</b> {_escape_html(sem_meth)}", value_style),
+                    Paragraph(f"<b>Domain:</b> {_escape_html(sem_cat)} ({_escape_html(sem_type)})", value_style),
+                    Paragraph(f"<b>Classification Conf:</b> {sem_conf:.2f}", value_style),
+                    Paragraph(f"<b>Quality:</b> <font color='{lvl_col}'><b>{q_score_val:.1f}% ({q_level})</b></font>", value_style),
                 ]
             ]
-            t_sem = Table(sem_table_rows, colWidths=[printable_width * 0.4, printable_width * 0.25, printable_width * 0.35])
+            if q_reasons:
+                reasons_html = "<br/>".join(_escape_html(r) for r in q_reasons[:4])
+                sem_table_rows.append([
+                    Paragraph(f"<b>Evidence & Reasons:</b><br/>{reasons_html}", mono_style),
+                    Paragraph("", value_style),
+                    Paragraph(f"<b>Method:</b> {_escape_html(sem_meth)}", value_style),
+                ])
+
+            t_sem = Table(sem_table_rows, colWidths=[printable_width * 0.45, printable_width * 0.25, printable_width * 0.30])
             t_sem.setStyle(
                 TableStyle([
                     ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#F0FFF4")),

@@ -1,0 +1,54 @@
+{
+  "class_uid": 1004,
+  "category_uid": 1,
+  "name": "application_activity",
+  "caption": "Application Activity",
+  "description": "Application Activity events report actions, state changes, job executions, transactions, and logs produced by software applications.",
+  "version": "1.1.0",
+  "required_attributes": [
+    "class_uid",
+    "category_uid",
+    "activity_id",
+    "severity_id",
+    "time",
+    "type_uid",
+    "metadata"
+  ],
+  "attributes": {
+    "class_uid": { "type": "integer", "description": "Class identifier (1004)" },
+    "category_uid": { "type": "integer", "description": "Category identifier (1)" },
+    "activity_id": { "type": "integer", "description": "Activity identifier (1=Start, 2=Stop, 3=Execute, 99=Other, 0=Unknown)" },
+    "severity_id": { "type": "integer", "description": "Normalized severity (1=Info, 2=Low, 3=Medium, 4=High, 5=Critical, 0=Unknown)" },
+    "status_id": { "type": "integer", "description": "Result status (1=Success, 2=Failure, 99=Other, 0=Unknown)" },
+    "time": { "type": "integer", "description": "Event timestamp in milliseconds or seconds since epoch" },
+    "type_uid": { "type": "integer", "description": "Combined type UID (e.g. 100401 for Start)" },
+    "metadata": { "type": "object", "description": "Event metadata including version and original product details" },
+    "app": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "version": { "type": "string" },
+        "vendor_name": { "type": "string" },
+        "component": { "type": "string" }
+      }
+    },
+    "process": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "pid": { "type": "integer" },
+        "tid": { "type": "string" }
+      }
+    },
+    "user": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "uid": { "type": "string" }
+      }
+    },
+    "message": { "type": "string", "description": "Log message or description of application event" },
+    "raw_data": { "type": "string", "description": "Original raw event line" },
+    "unmapped": { "type": "object", "description": "Raw unmapped attributes" }
+  }
+}

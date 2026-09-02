@@ -1,10 +1,11 @@
 """Unified high-level log processing engine and batch processor for ULPF."""
 
+from collections import Counter
+from dataclasses import dataclass, field
 import json
 import os
-import time
-from dataclasses import dataclass, field
 from pathlib import Path
+import time
 from typing import Any, Callable, Sequence
 
 from ulpf.core.exceptions import ULPFError
@@ -14,9 +15,16 @@ from ulpf.core.interfaces.storage import StorageAdapter
 from ulpf.core.models.event import NormalizedEvent, RawEvent
 from ulpf.core.models.result import ProcessingResult
 from ulpf.core.pipeline.pipeline import ULPFPipeline
+from ulpf.core.pipeline.streaming import StreamingLogReader
+from ulpf.core.quality.quality_engine import (
+    DatasetQualitySummary,
+    EventQualityScore,
+    NormalizationQualityEngine,
+)
 from ulpf.core.security.path import safe_resolve_path
 from ulpf.detection.detector import CompositeFormatDetector
 from ulpf.output.registry import get_output_adapter
+from ulpf.output.stream_exporter import StreamExporter, resolve_export_path
 from ulpf.parsing.registry import ParserRegistry, get_parser_registry
 from ulpf.storage.duckdb.adapter import DuckDBStorage
 
@@ -49,6 +57,10 @@ class ProcessingReport:
     warnings: list[str] = field(default_factory=list)
     lineage_ids: list[str] = field(default_factory=list)
     results: list[ProcessingResult] = field(default_factory=list)
+    quality_summary: DatasetQualitySummary | None = None
+    event_qualities: list[EventQualityScore] = field(default_factory=list)
+    export_path: str | None = None
+    export_format: str | None = None
 
     @property
     def is_success(self) -> bool:
@@ -57,6 +69,7 @@ class ProcessingReport:
     def to_dict(self) -> dict[str, Any]:
         """Convert report to clean, machine-readable JSON structure."""
         tot = self.events_received or 1
+        q_dict = self.quality_summary.to_dict() if self.quality_summary else {}
         return {
             "success": self.status == "SUCCESS",
             "input": self.input_target,
@@ -77,6 +90,9 @@ class ProcessingReport:
             "throughput_eps": round(self.throughput_eps, 2),
             "is_dry_run": self.is_dry_run,
             "normalized_events": self.normalized_events,
+            "quality": q_dict,
+            "export_path": self.export_path,
+            "export_format": self.export_format,
             "errors": self.errors,
             "warnings": self.warnings,
             "stages": {
@@ -121,7 +137,7 @@ class BatchProcessingReport:
 
 
 class ProcessingPipelineEngine:
-    """Unified orchestration engine for single-file, stream, and batch processing."""
+    """Unified orchestration engine for streaming, batch, and quality processing."""
 
     def __init__(
         self,
@@ -129,11 +145,13 @@ class ProcessingPipelineEngine:
         db_path: str = "ulpf_events.duckdb",
         detector: FormatDetector | None = None,
         parser_registry: ParserRegistry | None = None,
+        quality_engine: NormalizationQualityEngine | None = None,
     ) -> None:
         self.db_path = db_path
         self.storage = storage or DuckDBStorage(db_path)
         self.detector = detector or CompositeFormatDetector()
         self.parser_registry = parser_registry or get_parser_registry()
+        self.quality_engine = quality_engine or NormalizationQualityEngine()
 
     def close(self) -> None:
         """Close storage and release database locks."""
@@ -153,10 +171,12 @@ class ProcessingPipelineEngine:
         dry_run: bool = False,
         output_file: str | None = None,
         output_format: str = "json",
+        batch_size: int = 1000,
         limit: int | None = None,
         on_stage_progress: Callable[[int, int, str, str], None] | None = None,
+        on_chunk_progress: Callable[[int, int, float, float], None] | None = None,
     ) -> ProcessingReport:
-        """Execute full end-to-end processing pipeline on a single log file."""
+        """Execute full streaming processing pipeline on a log file."""
         target_path = Path(file_path)
         if not target_path.exists() or not target_path.is_file():
             # Check standard dataset sample folders
@@ -176,31 +196,24 @@ class ProcessingPipelineEngine:
         file_size = resolved.stat().st_size
         inferred_source = source_name or resolved.stem
 
-        try:
-            content = resolved.read_text(encoding="utf-8", errors="replace")
-        except Exception as exc:
-            raise IOError(f"Failed to read file '{resolved}': {exc}") from exc
-
-        lines = [ln.strip() for ln in content.splitlines() if ln.strip()]
-        if limit is not None and limit > 0:
-            lines = lines[:limit]
+        reader = StreamingLogReader(resolved, batch_size=batch_size)
+        sample_lines = reader.get_sample_lines(sample_count=5)
 
         report = ProcessingReport(
             input_target=str(resolved),
             file_size_bytes=file_size,
-            events_received=len(lines),
             is_dry_run=dry_run,
         )
 
-        if not lines:
+        if not sample_lines:
             report.status = "SUCCESS"
             report.status_reason = "Empty log file"
             return report
 
         t_start = time.perf_counter()
 
-        # Step 1: Format Detection
-        sample_line = lines[0]
+        # Step 1: Format Detection on initial sample
+        sample_line = sample_lines[0]
         det_result = self.detector.detect(sample_line)
         report.detected_format = det_result.format
         if on_stage_progress:
@@ -216,33 +229,55 @@ class ProcessingPipelineEngine:
         if on_stage_progress:
             on_stage_progress(2, 7, "Selecting parser...", f"Parser: {selected_parser_name}")
 
-        # Check if format is unknown / cannot be mapped
-        is_unknown = det_result.format in ("unknown", "unsupported") or (
-            det_result.format == "plain_text" and "unknown" in resolved.name.lower()
-        )
-
         # Set up active pipeline and storage
         active_storage = DuckDBStorage(":memory:") if dry_run else self.storage
-        export_adapter = get_output_adapter(output_format, file_path=output_file) if output_file else None
-
         pipeline = ULPFPipeline(
             storage=active_storage,
             detector=self.detector,
             parser=sel.selected_parser,
         )
 
-        # Execute 8-stage pipeline in streaming chunks of 500 events
+        # Set up Stream Exporter if output requested
+        stream_exporter: StreamExporter | None = None
+        if output_file:
+            fmt_type = output_format.lower()
+            if output_file.endswith(".ndjson") or output_file.endswith(".jsonl"):
+                fmt_type = "jsonl"
+            elif output_file.endswith(".csv"):
+                fmt_type = "csv"
+            elif output_file.endswith(".json"):
+                fmt_type = "json"
+
+            stream_exporter = StreamExporter(
+                output_path=output_file,
+                format_type=fmt_type,
+                source_name=resolved.name,
+                ocsf_version=report.ocsf_schema_version,
+            )
+            stream_exporter.open()
+            report.export_path = output_file
+            report.export_format = fmt_type
+
+        # Streaming chunk processing loop
         parsed_count = 0
         mapped_count = 0
         norm_count = 0
         val_count = 0
         stored_count = 0
         failed_count = 0
+        total_events = 0
 
-        CHUNK_SIZE = 500
+        scores: list[EventQualityScore] = []
+        domains: list[str] = []
+        classes: list[int] = []
+
         det_dict = det_result.model_dump(mode="json")
-        for i in range(0, len(lines), CHUNK_SIZE):
-            chunk_lines = lines[i : i + CHUNK_SIZE]
+        for chunk_lines in reader.iter_batches():
+            if limit is not None and total_events >= limit:
+                break
+            if limit is not None and (total_events + len(chunk_lines)) > limit:
+                chunk_lines = chunk_lines[: (limit - total_events)]
+
             chunk_raw = [
                 RawEvent(
                     raw_payload=ln,
@@ -257,7 +292,13 @@ class ProcessingPipelineEngine:
             chunk_results: list[ProcessingResult] = pipeline.process_batch(chunk_raw)
             report.results.extend(chunk_results)
 
-            for res in chunk_results:
+            chunk_norm_events: list[NormalizedEvent] = []
+            chunk_scores: list[EventQualityScore] = []
+
+            for idx, res in enumerate(chunk_results):
+                total_events += 1
+                raw_obj = chunk_raw[idx] if idx < len(chunk_raw) else None
+
                 if res.stage_results.get("parse") and res.stage_results["parse"].status == "success":
                     parsed_count += 1
                 if res.stage_results.get("semantic_normalization") and res.stage_results["semantic_normalization"].status == "success":
@@ -269,58 +310,63 @@ class ProcessingPipelineEngine:
                 if res.stage_results.get("storage") and res.stage_results["storage"].status == "success":
                     stored_count += 1
 
-                if res.status == "success":
-                    norm_data = res.normalized_data
-                    if not norm_data and res.normalized_event_id:
-                        norm_obj = active_storage.get_normalized_event(res.normalized_event_id)
-                        if norm_obj:
-                            norm_data = norm_obj.normalized_data
+                # Quality calculation for this event
+                norm_obj = None
+                if res.normalized_event_id:
+                    norm_obj = active_storage.get_normalized_event(res.normalized_event_id)
 
-                    if norm_data:
-                        report.normalized_events.append(norm_data)
-                        if not report.sample_normalized_event:
-                            report.sample_normalized_event = norm_data
-                        if export_adapter:
-                            if isinstance(norm_data, NormalizedEvent):
-                                export_adapter.emit(norm_data)
-                            elif res.normalized_event_id:
-                                norm_obj = active_storage.get_normalized_event(res.normalized_event_id)
-                                if norm_obj:
-                                    export_adapter.emit(norm_obj)
+                val_res = res.validation_result
+                parsed_obj = active_storage.get_parsed_event(res.parsed_event_id) if res.parsed_event_id else None
+                semantic_obj = active_storage.get_semantic_event(res.semantic_event_id) if res.semantic_event_id else None
+
+                q_score = self.quality_engine.calculate_event_quality(
+                    raw_event=raw_obj,
+                    parsed_event=parsed_obj,
+                    semantic_event=semantic_obj,
+                    normalized_event=norm_obj,
+                    validation_result=val_res,
+                    format_confidence=det_result.confidence,
+                    parser_confidence=1.0,
+                )
+                scores.append(q_score)
+                chunk_scores.append(q_score)
+
+                if semantic_obj:
+                    domains.append(semantic_obj.category)
                 else:
+                    domains.append("unknown")
+
+                if norm_obj:
+                    classes.append(norm_obj.ocsf_class_uid or 0)
+                    chunk_norm_events.append(norm_obj)
+                    if not report.sample_normalized_event:
+                        report.sample_normalized_event = norm_obj.normalized_data
+                    if len(report.normalized_events) < 5000:  # Bound in-memory sample storage
+                        report.normalized_events.append(norm_obj.normalized_data)
+
+                if res.status != "success":
                     failed_count += 1
                     if res.errors:
                         report.errors.extend(res.errors[:2])
 
-        # Write output file if requested
-        if output_file and report.normalized_events:
-            out_p = Path(output_file)
-            out_p.parent.mkdir(parents=True, exist_ok=True)
-            if output_format == "ndjson" or out_p.suffix.lower() == ".ndjson":
-                with open(out_p, "w", encoding="utf-8") as f:
-                    for ev in report.normalized_events:
-                        f.write(json.dumps(ev) + "\n")
-            else:
-                export_payload = {
-                    "source": Path(report.input_target).name,
-                    "detected_format": report.detected_format.title(),
-                    "ocsf_schema_version": report.ocsf_schema_version,
-                    "events": report.normalized_events,
-                }
-                with open(out_p, "w", encoding="utf-8") as f:
-                    json.dump(export_payload, f, indent=2)
+            # Write chunk to stream exporter incrementally
+            if stream_exporter and chunk_norm_events:
+                stream_exporter.write_batch(chunk_norm_events, chunk_scores)
 
-        if on_stage_progress:
-            on_stage_progress(3, 7, "Parsing events...", f"{parsed_count} events parsed")
-            on_stage_progress(4, 7, "Mapping fields...", f"{mapped_count} events mapped")
-            on_stage_progress(5, 7, "Normalizing to OCSF...", f"OCSF version: {report.ocsf_schema_version}")
-            on_stage_progress(6, 7, "Validating...", f"{val_count}/{len(lines)} events valid")
-            on_stage_progress(7, 7, "Storing results...", "Events stored successfully" if not dry_run else "Dry-run (transient)")
+            # Invoke live progress callback if provided
+            if on_chunk_progress:
+                elapsed = time.perf_counter() - t_start
+                rate = total_events / elapsed if elapsed > 0 else 0.0
+                on_chunk_progress(total_events, val_count, rate, elapsed)
+
+        # Close stream exporter
+        if stream_exporter:
+            stream_exporter.close()
 
         t_end = time.perf_counter()
         report.duration_ms = (t_end - t_start) * 1000.0
-        report.throughput_eps = len(lines) / (t_end - t_start) if (t_end - t_start) > 0 else 0.0
-
+        report.throughput_eps = total_events / (t_end - t_start) if (t_end - t_start) > 0 else 0.0
+        report.events_received = total_events
         report.events_parsed = parsed_count
         report.events_mapped = mapped_count
         report.events_normalized = norm_count
@@ -328,14 +374,29 @@ class ProcessingPipelineEngine:
         report.events_stored = stored_count if not dry_run else 0
         report.events_failed = failed_count
 
+        # Summarize quality
+        report.event_qualities = scores
+        report.quality_summary = self.quality_engine.summarize_dataset(scores, domains, classes)
+
+        if on_stage_progress:
+            on_stage_progress(3, 7, "Parsing...", f"{parsed_count} events parsed")
+            on_stage_progress(4, 7, "Mapping...", f"{mapped_count} events mapped")
+            on_stage_progress(5, 7, "Normalizing to OCSF...", f"OCSF version: {report.ocsf_schema_version}")
+            on_stage_progress(6, 7, "Validating...", f"{val_count}/{total_events} events valid")
+            on_stage_progress(7, 7, "Storing...", "Events stored successfully" if not dry_run else "Dry-run (transient)")
+
         # Status determination
-        if is_unknown and (norm_count == 0 or failed_count == len(lines)):
+        is_unknown = det_result.format in ("unknown", "unsupported") or (
+            det_result.format == "plain_text" and "unknown" in resolved.name.lower()
+        )
+
+        if is_unknown and (norm_count == 0 or failed_count == total_events):
             report.status = "NEEDS_REVIEW"
             report.detected_format = "Unknown"
             report.status_reason = "No compatible parser or mapping was found."
         elif failed_count == 0:
             report.status = "SUCCESS"
-        elif failed_count < len(lines):
+        elif failed_count < total_events:
             report.status = "PARTIAL_FAILURE"
             report.status_reason = f"{failed_count} events failed parsing/validation"
         else:
@@ -344,77 +405,20 @@ class ProcessingPipelineEngine:
 
         return report
 
-    def process_directory(
-        self,
-        dir_path: Path | str,
-        source_name: str | None = None,
-        dry_run: bool = False,
-        output_dir: str | None = None,
-        limit: int | None = None,
-        on_file_complete: Callable[[ProcessingReport], None] | None = None,
-    ) -> BatchProcessingReport:
-        """Process all supported log files within a directory."""
-        target_dir = Path(dir_path)
-        if not target_dir.exists() or not target_dir.is_dir():
-            raise NotADirectoryError(f"Directory '{dir_path}' not found.")
-
-        resolved_dir = safe_resolve_path(target_dir, must_exist=True)
-
-        valid_extensions = {".log", ".txt", ".json", ".xml", ".csv", ".tsv", ".ndjson", ".eve", ".cef"}
-        file_candidates = sorted([
-            p for p in resolved_dir.iterdir()
-            if p.is_file() and (p.suffix.lower() in valid_extensions or "." not in p.name)
-        ])
-
-        batch_report = BatchProcessingReport(
-            target_directory=str(resolved_dir),
-            files_total=len(file_candidates),
-        )
-
-        t_start = time.perf_counter()
-
-        for file_p in file_candidates:
-            out_file = None
-            if output_dir:
-                Path(output_dir).mkdir(parents=True, exist_ok=True)
-                out_file = str(Path(output_dir) / f"{file_p.stem}_normalized.json")
-
-            rep = self.process_file(
-                file_path=file_p,
-                source_name=source_name,
-                dry_run=dry_run,
-                output_file=out_file,
-                limit=limit,
-            )
-            batch_report.file_reports.append(rep)
-            batch_report.total_events += rep.events_received
-
-            if rep.status == "SUCCESS":
-                batch_report.files_successful += 1
-            elif rep.status == "NEEDS_REVIEW":
-                batch_report.files_needs_review += 1
-            else:
-                batch_report.files_failed += 1
-
-            if on_file_complete:
-                on_file_complete(rep)
-
-        t_end = time.perf_counter()
-        batch_report.duration_ms = (t_end - t_start) * 1000.0
-        return batch_report
-
     def process_string(
         self,
         log_text: str,
         source_name: str = "direct_string",
         dry_run: bool = False,
     ) -> ProcessingReport:
-        """Process raw log text directly."""
+        """Process one or more log lines supplied as a string payload."""
         lines = [ln.strip() for ln in log_text.splitlines() if ln.strip()]
+        if not lines and log_text.strip():
+            lines = [log_text.strip()]
+
         report = ProcessingReport(
-            input_target=f"Direct String ({len(lines)} lines)",
+            input_target="<direct_string>",
             file_size_bytes=len(log_text.encode("utf-8")),
-            events_received=len(lines),
             is_dry_run=dry_run,
         )
 
@@ -425,41 +429,142 @@ class ProcessingPipelineEngine:
         t_start = time.perf_counter()
         det_result = self.detector.detect(lines[0])
         report.detected_format = det_result.format
-        report.parser_name = det_result.recommended_parser or "plain_text_parser"
+
+        selected_parser_name = det_result.recommended_parser or "plain_text_parser"
+        sel = self.parser_registry.select_parser(det_result)
+        if sel.selected_parser:
+            selected_parser_name = sel.selected_parser.parser_name
+        report.parser_name = selected_parser_name
 
         active_storage = DuckDBStorage(":memory:") if dry_run else self.storage
-        pipeline = ULPFPipeline(storage=active_storage, detector=self.detector)
+        pipeline = ULPFPipeline(
+            storage=active_storage,
+            detector=self.detector,
+            parser=sel.selected_parser,
+        )
 
-        parsed_count = 0
-        norm_count = 0
-        failed_count = 0
+        raw_events = [
+            RawEvent(raw_payload=ln, source_id=source_name, metadata={"format_detection": det_result.model_dump(mode="json")})
+            for ln in lines
+        ]
+        for r in raw_events:
+            report.lineage_ids.append(r.event_id)
 
-        for line in lines:
-            raw_event = RawEvent(raw_payload=line, source_id=source_name)
-            res = pipeline.process(raw_event)
-            report.lineage_ids.append(raw_event.event_id)
+        results = pipeline.process_batch(raw_events)
+        report.results.extend(results)
 
-            if res.status == "success":
-                parsed_count += 1
-                norm_count += 1
-                norm_obj = None
-                if res.normalized_event_id:
-                    norm_obj = active_storage.get_normalized_event(res.normalized_event_id)
-                if not norm_obj:
-                    norm_objs = active_storage.get_normalized_events_by_raw_id(raw_event.event_id)
-                    if norm_objs:
-                        norm_obj = norm_objs[0]
-                if norm_obj:
-                    report.normalized_events.append(norm_obj.normalized_data)
-                    if not report.sample_normalized_event:
-                        report.sample_normalized_event = norm_obj.normalized_data
+        parsed_cnt = 0
+        mapped_cnt = 0
+        norm_cnt = 0
+        val_cnt = 0
+        stored_cnt = 0
+        failed_cnt = 0
+        scores: list[EventQualityScore] = []
+        domains: list[str] = []
+        classes: list[int] = []
+
+        for idx, res in enumerate(results):
+            raw_obj = raw_events[idx] if idx < len(raw_events) else None
+            if res.stage_results.get("parse") and res.stage_results["parse"].status == "success":
+                parsed_cnt += 1
+            if res.stage_results.get("semantic_normalization") and res.stage_results["semantic_normalization"].status == "success":
+                mapped_cnt += 1
+            if res.stage_results.get("mapping") and res.stage_results["mapping"].status == "success":
+                norm_cnt += 1
+            if res.stage_results.get("validation") and res.stage_results["validation"].status == "success":
+                val_cnt += 1
+            if res.stage_results.get("storage") and res.stage_results["storage"].status == "success":
+                stored_cnt += 1
+
+            norm_obj = None
+            if res.normalized_event_id:
+                norm_obj = active_storage.get_normalized_event(res.normalized_event_id)
+            parsed_obj = active_storage.get_parsed_event(res.parsed_event_id) if res.parsed_event_id else None
+            semantic_obj = active_storage.get_semantic_event(res.semantic_event_id) if res.semantic_event_id else None
+
+            q_score = self.quality_engine.calculate_event_quality(
+                raw_event=raw_obj,
+                parsed_event=parsed_obj,
+                semantic_event=semantic_obj,
+                normalized_event=norm_obj,
+                validation_result=res.validation,
+                format_confidence=det_result.confidence,
+                parser_confidence=1.0,
+            )
+            scores.append(q_score)
+            if semantic_obj:
+                domains.append(semantic_obj.category)
             else:
-                failed_count += 1
+                domains.append("unknown")
+
+            if norm_obj:
+                classes.append(norm_obj.ocsf_class_uid or 0)
+                if not report.sample_normalized_event:
+                    report.sample_normalized_event = norm_obj.normalized_data
+                report.normalized_events.append(norm_obj.normalized_data)
+
+            if res.status != "success":
+                failed_cnt += 1
+                if res.errors:
+                    report.errors.extend(res.errors[:2])
 
         t_end = time.perf_counter()
         report.duration_ms = (t_end - t_start) * 1000.0
-        report.events_parsed = parsed_count
-        report.events_normalized = norm_count
-        report.events_failed = failed_count
-        report.status = "SUCCESS" if failed_count == 0 else "PARTIAL_FAILURE"
+        report.throughput_eps = len(lines) / (t_end - t_start) if (t_end - t_start) > 0 else 0.0
+        report.events_received = len(lines)
+        report.events_parsed = parsed_cnt
+        report.events_mapped = mapped_cnt
+        report.events_normalized = norm_cnt
+        report.events_validated = val_cnt
+        report.events_stored = stored_cnt if not dry_run else 0
+        report.events_failed = failed_cnt
+        report.event_qualities = scores
+        report.quality_summary = self.quality_engine.summarize_dataset(scores, domains, classes)
+        report.status = "SUCCESS" if failed_cnt == 0 else ("PARTIAL_FAILURE" if norm_cnt > 0 else "FAILED")
+
         return report
+
+    def process_directory(
+        self,
+        dir_path: Path | str,
+        source_name: str | None = None,
+        dry_run: bool = False,
+        output_format: str = "json",
+        limit_per_file: int | None = None,
+    ) -> BatchProcessingReport:
+        """Process all log files found inside a directory."""
+        dir_target = safe_resolve_path(Path(dir_path), must_exist=True)
+        if not dir_target.is_dir():
+            raise NotADirectoryError(f"Target '{dir_path}' is not a directory.")
+
+        log_files: list[Path] = []
+        for ext in ("*.log", "*.txt", "*.json", "*.csv", "*.xml", "*.syslog", "*.cef"):
+            log_files.extend(dir_target.glob(ext))
+
+        batch_rep = BatchProcessingReport(target_directory=str(dir_target), files_total=len(log_files))
+        t_start = time.perf_counter()
+
+        for f_path in log_files:
+            try:
+                rep = self.process_file(
+                    file_path=f_path,
+                    source_name=source_name,
+                    dry_run=dry_run,
+                    output_format=output_format,
+                    limit=limit_per_file,
+                )
+                batch_rep.file_reports.append(rep)
+                batch_rep.total_events += rep.events_received
+                if rep.status == "SUCCESS":
+                    batch_rep.files_successful += 1
+                elif rep.status == "NEEDS_REVIEW":
+                    batch_rep.files_needs_review += 1
+                else:
+                    batch_rep.files_failed += 1
+            except Exception as exc:
+                batch_rep.files_failed += 1
+                err_rep = ProcessingReport(input_target=str(f_path), status="FAILED", status_reason=str(exc))
+                batch_rep.file_reports.append(err_rep)
+
+        batch_rep.duration_ms = (time.perf_counter() - t_start) * 1000.0
+        return batch_rep

@@ -75,10 +75,10 @@ class OCSFValidator(Validator):
 
         # 1. Validate class_uid presence
         class_uid = data.get("class_uid")
-        if class_uid is None:
+        if class_uid is None or class_uid == 0:
             return ValidationResult(
                 is_valid=False,
-                errors=["Missing mandatory OCSF field: 'class_uid'"],
+                errors=["Unresolved / Unknown OCSF class_uid: event contains unrecognized or unmapped semantic domain"],
                 event_id=event_id,
             )
 

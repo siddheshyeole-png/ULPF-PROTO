@@ -206,6 +206,7 @@ class ULPFPipeline(Pipeline):
                 raise PipelineError(f"Unsupported event input type: {type(raw_item).__name__}")
 
             ctx = PipelineContext(raw_event=event)
+            ctx.metadata["_batch_mode"] = True
             contexts.append(ctx)
 
             for stage in non_storage_stages:

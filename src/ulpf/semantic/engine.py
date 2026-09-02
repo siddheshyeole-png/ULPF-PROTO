@@ -7,6 +7,7 @@ from ulpf.core.models.event import ParsedEvent, SemanticEvent
 from ulpf.core.models.mapping import SemanticFieldMapping
 from ulpf.semantic.normalizers import normalize_concept_value
 from ulpf.semantic.vocabulary import SemanticVocabulary
+from ulpf.semantic.classifier import SemanticEventClassifier
 from ulpf.ossem.provider import OssemKnowledgeProvider
 
 
@@ -59,9 +60,11 @@ class SemanticEngine:
         self,
         vocabulary: SemanticVocabulary | None = None,
         ossem_provider: OssemKnowledgeProvider | None = None,
+        classifier: SemanticEventClassifier | None = None,
     ) -> None:
         self.vocabulary = vocabulary or SemanticVocabulary()
         self.ossem_provider = ossem_provider
+        self.classifier = classifier or SemanticEventClassifier()
 
     def normalize(self, parsed_event: ParsedEvent) -> SemanticEvent:
         """Normalize a ParsedEvent into a canonical SemanticEvent.
@@ -226,18 +229,30 @@ class SemanticEngine:
         else:
             event_time = parsed_event.parsed_at
 
-        # 8. Build final SemanticEvent (enhanced by OSSEM event metadata if matched)
-        inferred_cat = _infer_category(normalized_attributes)
-        category = (
-            matched_event_meta.category
-            if matched_event_meta and inferred_cat in ("security", "network")
-            else inferred_cat
+        # 8. Deep Semantic Classification
+        raw_msg = str(
+            parsed_event.unextracted_data
+            or raw_fields.get("raw_message")
+            or raw_fields.get("message")
+            or raw_fields.get("msg")
+            or ""
         )
-        action = normalized_attributes.get("action")
+        template_val = raw_fields.get("template") or parsed_event.metadata.get("template")
+        classification = self.classifier.classify(
+            raw_message=raw_msg,
+            extracted_fields=flattened_fields,
+            template=str(template_val) if template_val else None,
+            metadata=parsed_event.metadata,
+        )
+
+        category = classification.domain
+        if matched_event_meta and category == "unknown":
+            category = matched_event_meta.category or "unknown"
+
+        action = normalized_attributes.get("action") or classification.event_type
         if not action and matched_event_meta:
             action = matched_event_meta.event_family or matched_event_meta.event_name
         severity = normalized_attributes.get("severity")
-        event_type = str(normalized_attributes.get("event_type") or category)
 
         semantic_event = SemanticEvent(
             raw_event_id=parsed_event.raw_event_id,
@@ -257,6 +272,16 @@ class SemanticEngine:
                 "mapping_provenance": provenance_records,
                 "unmapped_fields": unmapped_fields,
                 "warnings": warnings,
+                "semantic_classification": {
+                    "domain": classification.domain,
+                    "event_type": classification.event_type,
+                    "confidence": classification.confidence,
+                    "method": classification.method,
+                    "evidence": list(classification.evidence),
+                    "ocsf_class_uid": classification.ocsf_class_uid,
+                    "ocsf_category_uid": classification.ocsf_category_uid,
+                    "ocsf_activity_id": classification.ocsf_activity_id,
+                },
             },
         )
 

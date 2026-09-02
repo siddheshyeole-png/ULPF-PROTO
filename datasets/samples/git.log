@@ -1,0 +1,5 @@
+2026-09-01 14:10:53.865 [info] [main] Log level: Info
+2026-09-01 14:10:53.866 [info] [main] Validating found git in: "C:\Program Files\Git\cmd\git.exe"
+2026-09-01 14:10:54.021 [info] [main] Using git "2.53.0.windows.2" from "C:\Program Files\Git\cmd\git.exe"
+2026-09-01 14:10:54.021 [info] [Model][doInitialScan] Initial repository scan started
+2026-09-01 14:10:54.028 [info] [Model][doInitialScan] Initial repository scan completed - repositories (0), closed repositories (0), parent 

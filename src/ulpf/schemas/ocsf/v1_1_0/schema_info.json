@@ -8,6 +8,11 @@
       "caption": "System Activity",
       "uid": 1
     },
+    "2": {
+      "name": "findings",
+      "caption": "Findings",
+      "uid": 2
+    },
     "3": {
       "name": "iam",
       "caption": "Identity & Access Management",
@@ -17,9 +22,49 @@
       "name": "network",
       "caption": "Network Activity",
       "uid": 4
+    },
+    "6": {
+      "name": "audit",
+      "caption": "Audit & Configuration",
+      "uid": 6
     }
   },
   "classes": {
+    "1001": {
+      "name": "file_activity",
+      "caption": "File Activity",
+      "category_uid": 1,
+      "class_uid": 1001,
+      "file": "classes/file_activity_1001.json"
+    },
+    "1003": {
+      "name": "system_activity",
+      "caption": "System Activity",
+      "category_uid": 1,
+      "class_uid": 1003,
+      "file": "classes/system_activity_1003.json"
+    },
+    "1004": {
+      "name": "application_activity",
+      "caption": "Application Activity",
+      "category_uid": 1,
+      "class_uid": 1004,
+      "file": "classes/application_activity_1004.json"
+    },
+    "1007": {
+      "name": "process_activity",
+      "caption": "Process Activity",
+      "category_uid": 1,
+      "class_uid": 1007,
+      "file": "classes/process_activity_1007.json"
+    },
+    "2001": {
+      "name": "security_finding",
+      "caption": "Security Finding",
+      "category_uid": 2,
+      "class_uid": 2001,
+      "file": "classes/security_finding_2001.json"
+    },
     "3002": {
       "name": "authentication",
       "caption": "Authentication",
@@ -34,19 +79,26 @@
       "class_uid": 4001,
       "file": "classes/network_activity_4001.json"
     },
-    "1007": {
-      "name": "process_activity",
-      "caption": "Process Activity",
-      "category_uid": 1,
-      "class_uid": 1007,
-      "file": "classes/process_activity_1007.json"
+    "4002": {
+      "name": "http_activity",
+      "caption": "HTTP Activity",
+      "category_uid": 4,
+      "class_uid": 4002,
+      "file": "classes/http_activity_4002.json"
     },
-    "1001": {
-      "name": "file_activity",
-      "caption": "File Activity",
-      "category_uid": 1,
-      "class_uid": 1001,
-      "file": "classes/file_activity_1001.json"
+    "4003": {
+      "name": "dns_activity",
+      "caption": "DNS Activity",
+      "category_uid": 4,
+      "class_uid": 4003,
+      "file": "classes/dns_activity_4003.json"
+    },
+    "6003": {
+      "name": "config_state",
+      "caption": "Config State Change",
+      "category_uid": 6,
+      "class_uid": 6003,
+      "file": "classes/config_state_6003.json"
     }
   }
 }

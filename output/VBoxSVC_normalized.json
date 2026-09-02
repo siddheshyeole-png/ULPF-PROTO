@@ -1,0 +1,1925 @@
+{
+  "source": "VBoxSVC.log",
+  "detected_format": "Plain_Text",
+  "ocsf_schema_version": "1.1.0",
+  "events": [
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061546,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.546944+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:00:00.<NUM> main VirtualBox COM Server 7.2.6 r172322 win.amd64 (Jan 30 <NUM> 17:17:49) release log",
+        "cluster_id": 1,
+        "cluster_size": 1,
+        "parameters": [
+          "008099",
+          "2026"
+        ],
+        "parameter_count": 2,
+        "raw_message": "00:00:00.008099 main     VirtualBox COM Server 7.2.6 r172322 win.amd64 (Jan 30 2026 17:17:49) release log"
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061551,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.551206+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:00:00.<NUM> main Log opened <NUM>-05-07T13:47:53.254175400Z",
+        "cluster_id": 2,
+        "cluster_size": 1,
+        "parameters": [
+          "008343",
+          "2026"
+        ],
+        "parameter_count": 2,
+        "raw_message": "00:00:00.008343 main     Log opened 2026-05-07T13:47:53.254175400Z"
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061551,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.551722+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:00:00.<NUM> main Build Type: release",
+        "cluster_id": 3,
+        "cluster_size": 1,
+        "parameters": [
+          "008346"
+        ],
+        "parameter_count": 1,
+        "raw_message": "00:00:00.008346 main     Build Type: release"
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061552,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.552170+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:00:00.<NUM> main OS Product: Windows 11",
+        "cluster_id": 4,
+        "cluster_size": 1,
+        "parameters": [
+          "008353"
+        ],
+        "parameter_count": 1,
+        "raw_message": "00:00:00.008353 main     OS Product: Windows 11"
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061552,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.552633+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:00:00.<NUM> main OS Release: 10.0.<NUM>.<NUM>",
+        "cluster_id": 5,
+        "cluster_size": 1,
+        "parameters": [
+          "009030",
+          "26200",
+          "8328"
+        ],
+        "parameter_count": 3,
+        "raw_message": "00:00:00.009030 main     OS Release: 10.0.26200.8328"
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061553,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.553082+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:00:00.<NUM> main OS <*> <*>",
+        "cluster_id": 5,
+        "cluster_size": 2,
+        "parameters": [
+          "009033",
+          "Service",
+          "Pack:"
+        ],
+        "parameter_count": 3,
+        "raw_message": "00:00:00.009033 main     OS Service Pack:"
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061553,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.553523+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:00:00.<NUM> main DMI Product Name: Nitro AN515-57",
+        "cluster_id": 6,
+        "cluster_size": 1,
+        "parameters": [
+          "074987"
+        ],
+        "parameter_count": 1,
+        "raw_message": "00:00:00.074987 main     DMI Product Name: Nitro AN515-57"
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061553,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.553945+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:00:00.<NUM> main DMI Product Version: V1.20",
+        "cluster_id": 7,
+        "cluster_size": 1,
+        "parameters": [
+          "100377"
+        ],
+        "parameter_count": 1,
+        "raw_message": "00:00:00.100377 main     DMI Product Version: V1.20"
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061554,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.554342+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:00:00.<NUM> main Firmware type: UEFI",
+        "cluster_id": 8,
+        "cluster_size": 1,
+        "parameters": [
+          "100386"
+        ],
+        "parameter_count": 1,
+        "raw_message": "00:00:00.100386 main     Firmware type: UEFI"
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061554,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.554753+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:00:00.<NUM> main Secure Boot: Enabled",
+        "cluster_id": 9,
+        "cluster_size": 1,
+        "parameters": [
+          "101012"
+        ],
+        "parameter_count": 1,
+        "raw_message": "00:00:00.101012 main     Secure Boot: Enabled"
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061555,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.555206+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:00:00.<NUM> main Host RAM: 7955MB (7.7GB) total, 632MB available",
+        "cluster_id": 10,
+        "cluster_size": 1,
+        "parameters": [
+          "101370"
+        ],
+        "parameter_count": 1,
+        "raw_message": "00:00:00.101370 main     Host RAM: 7955MB (7.7GB) total, 632MB available"
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061555,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.555612+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:00:00.<NUM> main Executable: C:\\Program Files\\Oracle\\VirtualBox\\VBoxSVC.exe",
+        "cluster_id": 11,
+        "cluster_size": 1,
+        "parameters": [
+          "101381"
+        ],
+        "parameter_count": 1,
+        "raw_message": "00:00:00.101381 main     Executable: C:\\Program Files\\Oracle\\VirtualBox\\VBoxSVC.exe"
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061556,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.556201+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:00:00.<NUM> main Process ID: <NUM>",
+        "cluster_id": 12,
+        "cluster_size": 1,
+        "parameters": [
+          "101382",
+          "13344"
+        ],
+        "parameter_count": 2,
+        "raw_message": "00:00:00.101382 main     Process ID: 13344"
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061556,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.556656+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:00:00.<NUM> main <*> type: <*>",
+        "cluster_id": 8,
+        "cluster_size": 2,
+        "parameters": [
+          "101382",
+          "Package",
+          "WINDOWS_64BITS_GENERIC"
+        ],
+        "parameter_count": 3,
+        "raw_message": "00:00:00.101382 main     Package type: WINDOWS_64BITS_GENERIC"
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061557,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.557056+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:00:00.<NUM> main Windows Features:",
+        "cluster_id": 13,
+        "cluster_size": 1,
+        "parameters": [
+          "101652"
+        ],
+        "parameter_count": 1,
+        "raw_message": "00:00:00.101652 main     Windows Features:"
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061557,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.557466+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:00:00.<NUM> main Core Isolation (Memory Integrity): ENABLED",
+        "cluster_id": 14,
+        "cluster_size": 1,
+        "parameters": [
+          "101654"
+        ],
+        "parameter_count": 1,
+        "raw_message": "00:00:00.101654 main       Core Isolation (Memory Integrity): ENABLED"
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061557,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.557861+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:00:00.<NUM> VirtualBox: object creation starts",
+        "cluster_id": 15,
+        "cluster_size": 1,
+        "parameters": [
+          "222754"
+        ],
+        "parameter_count": 1,
+        "raw_message": "00:00:00.222754          VirtualBox: object creation starts"
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061558,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.558249+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:00:00.<NUM> Home directory: 'C:\\Users\\acer\\.VirtualBox'",
+        "cluster_id": 16,
+        "cluster_size": 1,
+        "parameters": [
+          "223975"
+        ],
+        "parameter_count": 1,
+        "raw_message": "00:00:00.223975          Home directory: 'C:\\Users\\acer\\.VirtualBox'"
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061558,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.558690+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:00:00.<NUM> Installed Drivers:",
+        "cluster_id": 17,
+        "cluster_size": 1,
+        "parameters": [
+          "224716"
+        ],
+        "parameter_count": 1,
+        "raw_message": "00:00:00.224716          Installed Drivers:"
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061559,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.559372+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:00:00.<NUM> Loading settings file \"C:\\Users\\acer\\.VirtualBox\\VirtualBox.xml\" with version \"1.12-windows\"",
+        "cluster_id": 18,
+        "cluster_size": 1,
+        "parameters": [
+          "259883"
+        ],
+        "parameter_count": 1,
+        "raw_message": "00:00:00.259883          Loading settings file \"C:\\Users\\acer\\.VirtualBox\\VirtualBox.xml\" with version \"1.12-windows\""
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061560,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.560067+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:00:00.<NUM> usbLibGetDevices: Starting USB device enumeration",
+        "cluster_id": 19,
+        "cluster_size": 1,
+        "parameters": [
+          "276984"
+        ],
+        "parameter_count": 1,
+        "raw_message": "00:00:00.276984          usbLibGetDevices: Starting USB device enumeration"
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061560,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.560970+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:00:00.<NUM> Getting USB descriptor (id 0) failed (dwErr=31) on hub USB#ROOT_HUB30#4&fb42c6b&0&0#{<UUID>} port 9",
+        "cluster_id": 20,
+        "cluster_size": 1,
+        "parameters": [
+          "320902",
+          "f18a0e88-c30c-11d0-8815-00a0c906bed8"
+        ],
+        "parameter_count": 2,
+        "raw_message": "00:00:00.320902          Getting USB descriptor (id 0) failed (dwErr=31) on hub USB#ROOT_HUB30#4&fb42c6b&0&0#{f18a0e88-c30c-11d0-8815-00a0c906bed8} port 9"
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061561,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.561815+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:00:00.<NUM> Getting USB descriptor (id 0) failed (dwErr=31) on hub USB#ROOT_HUB30#4&fb42c6b&0&0#{<UUID>} port <*>",
+        "cluster_id": 20,
+        "cluster_size": 2,
+        "parameters": [
+          "321593",
+          "f18a0e88-c30c-11d0-8815-00a0c906bed8",
+          "14"
+        ],
+        "parameter_count": 3,
+        "raw_message": "00:00:00.321593          Getting USB descriptor (id 0) failed (dwErr=31) on hub USB#ROOT_HUB30#4&fb42c6b&0&0#{f18a0e88-c30c-11d0-8815-00a0c906bed8} port 14"
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061562,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.562568+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:00:00.<NUM> usbLibGetDevices: Found 2 USB devices, 0 captured",
+        "cluster_id": 21,
+        "cluster_size": 1,
+        "parameters": [
+          "325104"
+        ],
+        "parameter_count": 1,
+        "raw_message": "00:00:00.325104          usbLibGetDevices: Found 2 USB devices, 0 captured"
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061563,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.563040+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:00:00.<NUM> USB: Unknown USB device detected (idVendor: <HEX>, idProduct: <HEX>)",
+        "cluster_id": 22,
+        "cluster_size": 1,
+        "parameters": [
+          "326262",
+          "0x0408",
+          "0xa061"
+        ],
+        "parameter_count": 3,
+        "raw_message": "00:00:00.326262          USB: Unknown USB device detected (idVendor: 0x0408, idProduct: 0xa061)"
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061563,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.563351+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:00:00.<NUM> USB: Unknown USB device detected (idVendor: <HEX>, idProduct: <HEX>)",
+        "cluster_id": 22,
+        "cluster_size": 2,
+        "parameters": [
+          "328384",
+          "0x8087",
+          "0x0026"
+        ],
+        "parameter_count": 3,
+        "raw_message": "00:00:00.328384          USB: Unknown USB device detected (idVendor: 0x8087, idProduct: 0x0026)"
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061563,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.563862+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:00:00.<NUM> HostDnsMonitor: initializing",
+        "cluster_id": 23,
+        "cluster_size": 1,
+        "parameters": [
+          "500321"
+        ],
+        "parameter_count": 1,
+        "raw_message": "00:00:00.500321          HostDnsMonitor: initializing"
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061564,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.564398+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:00:00.<NUM> HostDnsMonitor: updating information",
+        "cluster_id": 24,
+        "cluster_size": 1,
+        "parameters": [
+          "516366"
+        ],
+        "parameter_count": 1,
+        "raw_message": "00:00:00.516366          HostDnsMonitor: updating information"
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061564,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.564808+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:00:00.<NUM> HostDnsMonitor: <*> information",
+        "cluster_id": 24,
+        "cluster_size": 2,
+        "parameters": [
+          "517234",
+          "old"
+        ],
+        "parameter_count": 2,
+        "raw_message": "00:00:00.517234          HostDnsMonitor: old information"
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061565,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.565184+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:00:00.<NUM> no server entries",
+        "cluster_id": 25,
+        "cluster_size": 1,
+        "parameters": [
+          "517237"
+        ],
+        "parameter_count": 1,
+        "raw_message": "00:00:00.517237            no server entries"
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061565,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.565615+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:00:00.<NUM> no <*> <*>",
+        "cluster_id": 25,
+        "cluster_size": 2,
+        "parameters": [
+          "517238",
+          "domain",
+          "set"
+        ],
+        "parameter_count": 3,
+        "raw_message": "00:00:00.517238            no domain set"
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061566,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.566179+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:00:00.<NUM> no search string entries",
+        "cluster_id": 26,
+        "cluster_size": 1,
+        "parameters": [
+          "517239"
+        ],
+        "parameter_count": 1,
+        "raw_message": "00:00:00.517239            no search string entries"
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061566,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.566858+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:00:00.<NUM> HostDnsMonitor: <*> information",
+        "cluster_id": 24,
+        "cluster_size": 3,
+        "parameters": [
+          "517239",
+          "new"
+        ],
+        "parameter_count": 2,
+        "raw_message": "00:00:00.517239          HostDnsMonitor: new information"
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061567,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.567553+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:00:00.<NUM> server 1: <IP>",
+        "cluster_id": 27,
+        "cluster_size": 1,
+        "parameters": [
+          "517240",
+          "10.200.4.51"
+        ],
+        "parameter_count": 2,
+        "raw_message": "00:00:00.517240            server 1: 10.200.4.51"
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061568,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.568102+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:00:00.<NUM> no <*> <*>",
+        "cluster_id": 25,
+        "cluster_size": 3,
+        "parameters": [
+          "517241",
+          "domain",
+          "set"
+        ],
+        "parameter_count": 3,
+        "raw_message": "00:00:00.517241            no domain set"
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061568,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.568616+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:00:00.<NUM> no search string entries",
+        "cluster_id": 26,
+        "cluster_size": 2,
+        "parameters": [
+          "517241"
+        ],
+        "parameter_count": 1,
+        "raw_message": "00:00:00.517241            no search string entries"
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061569,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.569176+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:00:00.<NUM> VD: VDInit finished with VINF_SUCCESS",
+        "cluster_id": 28,
+        "cluster_size": 1,
+        "parameters": [
+          "534547"
+        ],
+        "parameter_count": 1,
+        "raw_message": "00:00:00.534547          VD: VDInit finished with VINF_SUCCESS"
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061569,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.569616+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:00:00.<NUM> Platform architecture set to 'x86'",
+        "cluster_id": 29,
+        "cluster_size": 1,
+        "parameters": [
+          "545128"
+        ],
+        "parameter_count": 1,
+        "raw_message": "00:00:00.545128          Platform architecture set to 'x86'"
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061570,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.570129+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:00:00.<NUM> Loading settings file \"C:\\Users\\acer\\VirtualBox VMs\\Ubuntu 24.04\\Ubuntu 24.04.vbox\" with version \"1.19-windows\"",
+        "cluster_id": 30,
+        "cluster_size": 1,
+        "parameters": [
+          "567300"
+        ],
+        "parameter_count": 1,
+        "raw_message": "00:00:00.567300          Loading settings file \"C:\\Users\\acer\\VirtualBox VMs\\Ubuntu 24.04\\Ubuntu 24.04.vbox\" with version \"1.19-windows\""
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061570,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.570428+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:00:00.<NUM> Platform architecture set to 'x86'",
+        "cluster_id": 29,
+        "cluster_size": 2,
+        "parameters": [
+          "572535"
+        ],
+        "parameter_count": 1,
+        "raw_message": "00:00:00.572535          Platform architecture set to 'x86'"
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061570,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.570807+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:00:00.<NUM> VirtualBox: object created",
+        "cluster_id": 31,
+        "cluster_size": 1,
+        "parameters": [
+          "576717"
+        ],
+        "parameter_count": 1,
+        "raw_message": "00:00:00.576717          VirtualBox: object created"
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061571,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.571394+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "<*> <*> settings file \"C:\\Users\\acer\\.VirtualBox\\VirtualBox.xml\" with version \"1.12-windows\"",
+        "cluster_id": 18,
+        "cluster_size": 2,
+        "parameters": [
+          "00:00:02.236328",
+          "Saving"
+        ],
+        "parameter_count": 2,
+        "raw_message": "00:00:02.236328          Saving settings file \"C:\\Users\\acer\\.VirtualBox\\VirtualBox.xml\" with version \"1.12-windows\""
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061571,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.571861+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:00:02.<NUM> Finished saving settings file \"C:\\Users\\acer\\.VirtualBox\\VirtualBox.xml\"",
+        "cluster_id": 32,
+        "cluster_size": 1,
+        "parameters": [
+          "240711"
+        ],
+        "parameter_count": 1,
+        "raw_message": "00:00:02.240711          Finished saving settings file \"C:\\Users\\acer\\.VirtualBox\\VirtualBox.xml\""
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061572,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.572245+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "<*> <*> settings file \"C:\\Users\\acer\\.VirtualBox\\VirtualBox.xml\" with version \"1.12-windows\"",
+        "cluster_id": 18,
+        "cluster_size": 3,
+        "parameters": [
+          "00:00:02.241291",
+          "Saving"
+        ],
+        "parameter_count": 2,
+        "raw_message": "00:00:02.241291          Saving settings file \"C:\\Users\\acer\\.VirtualBox\\VirtualBox.xml\" with version \"1.12-windows\""
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061572,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.572551+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:00:02.<NUM> Finished saving settings file \"C:\\Users\\acer\\.VirtualBox\\VirtualBox.xml\"",
+        "cluster_id": 32,
+        "cluster_size": 2,
+        "parameters": [
+          "244118"
+        ],
+        "parameter_count": 1,
+        "raw_message": "00:00:02.244118          Finished saving settings file \"C:\\Users\\acer\\.VirtualBox\\VirtualBox.xml\""
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061572,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.572902+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "<*> <*> settings file \"C:\\Users\\acer\\.VirtualBox\\VirtualBox.xml\" with version \"1.12-windows\"",
+        "cluster_id": 18,
+        "cluster_size": 4,
+        "parameters": [
+          "00:00:02.244428",
+          "Saving"
+        ],
+        "parameter_count": 2,
+        "raw_message": "00:00:02.244428          Saving settings file \"C:\\Users\\acer\\.VirtualBox\\VirtualBox.xml\" with version \"1.12-windows\""
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061573,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.573291+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:00:02.<NUM> Finished saving settings file \"C:\\Users\\acer\\.VirtualBox\\VirtualBox.xml\"",
+        "cluster_id": 32,
+        "cluster_size": 3,
+        "parameters": [
+          "247149"
+        ],
+        "parameter_count": 1,
+        "raw_message": "00:00:02.247149          Finished saving settings file \"C:\\Users\\acer\\.VirtualBox\\VirtualBox.xml\""
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061573,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.573933+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:00:02.<NUM> ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (<HEX>) aIID={<UUID>} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0",
+        "cluster_id": 33,
+        "cluster_size": 1,
+        "parameters": [
+          "423262",
+          "0x80bb0001",
+          "5bfd8965-b81b-469f-8649-f717ce97a5d5"
+        ],
+        "parameter_count": 3,
+        "raw_message": "00:00:02.423262          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0"
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061574,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.574251+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "<*> <*> settings file \"C:\\Users\\acer\\.VirtualBox\\VirtualBox.xml\" with version \"1.12-windows\"",
+        "cluster_id": 18,
+        "cluster_size": 5,
+        "parameters": [
+          "00:00:50.614681",
+          "Saving"
+        ],
+        "parameter_count": 2,
+        "raw_message": "00:00:50.614681          Saving settings file \"C:\\Users\\acer\\.VirtualBox\\VirtualBox.xml\" with version \"1.12-windows\""
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061574,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.574711+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "<*> Finished saving settings file \"C:\\Users\\acer\\.VirtualBox\\VirtualBox.xml\"",
+        "cluster_id": 32,
+        "cluster_size": 4,
+        "parameters": [
+          "00:00:50.619264"
+        ],
+        "parameter_count": 1,
+        "raw_message": "00:00:50.619264          Finished saving settings file \"C:\\Users\\acer\\.VirtualBox\\VirtualBox.xml\""
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061575,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.575016+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "<*> <*> settings file \"C:\\Users\\acer\\.VirtualBox\\VirtualBox.xml\" with version \"1.12-windows\"",
+        "cluster_id": 18,
+        "cluster_size": 6,
+        "parameters": [
+          "00:00:50.619796",
+          "Saving"
+        ],
+        "parameter_count": 2,
+        "raw_message": "00:00:50.619796          Saving settings file \"C:\\Users\\acer\\.VirtualBox\\VirtualBox.xml\" with version \"1.12-windows\""
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061575,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.575284+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "<*> Finished saving settings file \"C:\\Users\\acer\\.VirtualBox\\VirtualBox.xml\"",
+        "cluster_id": 32,
+        "cluster_size": 5,
+        "parameters": [
+          "00:00:50.623964"
+        ],
+        "parameter_count": 1,
+        "raw_message": "00:00:50.623964          Finished saving settings file \"C:\\Users\\acer\\.VirtualBox\\VirtualBox.xml\""
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061575,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.575731+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:00:50.<NUM> DeleteVM Saving settings file \"C:\\Users\\acer\\.VirtualBox\\VirtualBox.xml\" with version \"1.12-windows\"",
+        "cluster_id": 34,
+        "cluster_size": 1,
+        "parameters": [
+          "640065"
+        ],
+        "parameter_count": 1,
+        "raw_message": "00:00:50.640065 DeleteVM Saving settings file \"C:\\Users\\acer\\.VirtualBox\\VirtualBox.xml\" with version \"1.12-windows\""
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061576,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.576210+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:00:50.<NUM> DeleteVM Finished saving settings file \"C:\\Users\\acer\\.VirtualBox\\VirtualBox.xml\"",
+        "cluster_id": 35,
+        "cluster_size": 1,
+        "parameters": [
+          "654222"
+        ],
+        "parameter_count": 1,
+        "raw_message": "00:00:50.654222 DeleteVM Finished saving settings file \"C:\\Users\\acer\\.VirtualBox\\VirtualBox.xml\""
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061576,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.576496+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "<*> <*> settings file \"C:\\Users\\acer\\.VirtualBox\\VirtualBox.xml\" with version \"1.12-windows\"",
+        "cluster_id": 18,
+        "cluster_size": 7,
+        "parameters": [
+          "00:00:50.656338",
+          "Saving"
+        ],
+        "parameter_count": 2,
+        "raw_message": "00:00:50.656338          Saving settings file \"C:\\Users\\acer\\.VirtualBox\\VirtualBox.xml\" with version \"1.12-windows\""
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061576,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.576767+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "<*> Finished saving settings file \"C:\\Users\\acer\\.VirtualBox\\VirtualBox.xml\"",
+        "cluster_id": 32,
+        "cluster_size": 6,
+        "parameters": [
+          "00:00:50.658534"
+        ],
+        "parameter_count": 1,
+        "raw_message": "00:00:50.658534          Finished saving settings file \"C:\\Users\\acer\\.VirtualBox\\VirtualBox.xml\""
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061577,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.577476+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:00:50.<NUM> ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (<HEX>) aIID={<UUID>} aComponent={VirtualBoxWrap} aText={Could not find a registered machine with UUID {<UUID>}}, preserve=false aResultDetail=0",
+        "cluster_id": 36,
+        "cluster_size": 1,
+        "parameters": [
+          "665582",
+          "0x80bb0001",
+          "2ce10519-3c09-45d8-a12d-e887786146b7",
+          "2df5d3d1-4adf-4b74-a5f8-7f01f79194f6"
+        ],
+        "parameter_count": 4,
+        "raw_message": "00:00:50.665582          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={2ce10519-3c09-45d8-a12d-e887786146b7} aComponent={VirtualBoxWrap} aText={Could not find a registered machine with UUID {2df5d3d1-4adf-4b74-a5f8-7f01f79194f6}}, preserve=false aResultDetail=0"
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061577,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.577788+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:00:50.<NUM> ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (<HEX>) aIID={<UUID>} aComponent={VirtualBoxWrap} aText={Could not find a registered machine with UUID {<UUID>}}, preserve=false aResultDetail=0",
+        "cluster_id": 36,
+        "cluster_size": 2,
+        "parameters": [
+          "673336",
+          "0x80bb0001",
+          "2ce10519-3c09-45d8-a12d-e887786146b7",
+          "2df5d3d1-4adf-4b74-a5f8-7f01f79194f6"
+        ],
+        "parameter_count": 4,
+        "raw_message": "00:00:50.673336          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={2ce10519-3c09-45d8-a12d-e887786146b7} aComponent={VirtualBoxWrap} aText={Could not find a registered machine with UUID {2df5d3d1-4adf-4b74-a5f8-7f01f79194f6}}, preserve=false aResultDetail=0"
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061578,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.578319+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:00:50.<NUM> ERROR [COM]: aRC=E_FAIL (<HEX>) aIID={<UUID>} aComponent={NvramStoreWrap} aText={Loading the NVRAM store failed (VERR_PATH_NOT_FOUND)",
+        "cluster_id": 37,
+        "cluster_size": 1,
+        "parameters": [
+          "720225",
+          "0x80004005",
+          "5bfd8965-b81b-469f-8649-f717ce97a5d5"
+        ],
+        "parameter_count": 3,
+        "raw_message": "00:00:50.720225          ERROR [COM]: aRC=E_FAIL (0x80004005) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={Loading the NVRAM store failed (VERR_PATH_NOT_FOUND)"
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061578,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.578738+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:00:50.<NUM> }, preserve=false aResultDetail=0",
+        "cluster_id": 38,
+        "cluster_size": 1,
+        "parameters": [
+          "721141"
+        ],
+        "parameter_count": 1,
+        "raw_message": "00:00:50.721141          }, preserve=false aResultDetail=0"
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061579,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.579033+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "<*> <*> settings file \"C:\\Users\\acer\\.VirtualBox\\VirtualBox.xml\" with version \"1.12-windows\"",
+        "cluster_id": 18,
+        "cluster_size": 8,
+        "parameters": [
+          "00:00:59.345304",
+          "Saving"
+        ],
+        "parameter_count": 2,
+        "raw_message": "00:00:59.345304          Saving settings file \"C:\\Users\\acer\\.VirtualBox\\VirtualBox.xml\" with version \"1.12-windows\""
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061579,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.579314+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "<*> Finished saving settings file \"C:\\Users\\acer\\.VirtualBox\\VirtualBox.xml\"",
+        "cluster_id": 32,
+        "cluster_size": 7,
+        "parameters": [
+          "00:00:59.347748"
+        ],
+        "parameter_count": 1,
+        "raw_message": "00:00:59.347748          Finished saving settings file \"C:\\Users\\acer\\.VirtualBox\\VirtualBox.xml\""
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061579,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.579756+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:01:05.<NUM> main VirtualBox: object deletion starts",
+        "cluster_id": 39,
+        "cluster_size": 1,
+        "parameters": [
+          "405655"
+        ],
+        "parameter_count": 1,
+        "raw_message": "00:01:05.405655 main     VirtualBox: object deletion starts"
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061580,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.580286+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:01:05.<NUM> main HostDnsMonitor: shutting down ...",
+        "cluster_id": 40,
+        "cluster_size": 1,
+        "parameters": [
+          "409171"
+        ],
+        "parameter_count": 1,
+        "raw_message": "00:01:05.409171 main     HostDnsMonitor: shutting down ..."
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061580,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.580685+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:01:05.<NUM> main HostDnsMonitor: shut down",
+        "cluster_id": 41,
+        "cluster_size": 1,
+        "parameters": [
+          "409314"
+        ],
+        "parameter_count": 1,
+        "raw_message": "00:01:05.409314 main     HostDnsMonitor: shut down"
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061581,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.581227+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:01:05.<NUM> Watcher ERROR [COM]: aRC=E_ACCESSDENIED (<HEX>) aIID={<UUID>} aComponent={VirtualBoxWrap} aText={The object is not ready}, preserve=false aResultDetail=0",
+        "cluster_id": 42,
+        "cluster_size": 1,
+        "parameters": [
+          "413426",
+          "0x80070005",
+          "2ce10519-3c09-45d8-a12d-e887786146b7"
+        ],
+        "parameter_count": 3,
+        "raw_message": "00:01:05.413426 Watcher  ERROR [COM]: aRC=E_ACCESSDENIED (0x80070005) aIID={2ce10519-3c09-45d8-a12d-e887786146b7} aComponent={VirtualBoxWrap} aText={The object is not ready}, preserve=false aResultDetail=0"
+      }
+    },
+    {
+      "class_uid": 4001,
+      "category_uid": 4,
+      "activity_id": 3,
+      "severity_id": 0,
+      "status_id": 0,
+      "time": 1788254061581,
+      "type_uid": 400103,
+      "metadata": {
+        "version": "1.1.0",
+        "product": {
+          "name": "ULPF",
+          "vendor_name": "ULPF Framework"
+        },
+        "original_time": "2026-09-01T09:14:21.581687+00:00"
+      },
+      "disposition_id": 1,
+      "unmapped": {
+        "template": "00:01:05.<NUM> main VirtualBox: object deleted",
+        "cluster_id": 43,
+        "cluster_size": 1,
+        "parameters": [
+          "414224"
+        ],
+        "parameter_count": 1,
+        "raw_message": "00:01:05.414224 main     VirtualBox: object deleted"
+      }
+    }
+  ]
+}

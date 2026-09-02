@@ -13,6 +13,7 @@ from ulpf.core.pipeline.processor import (
     ProcessingReport,
 )
 from ulpf.core.security.path import safe_resolve_path
+from ulpf.output.stream_exporter import resolve_export_path
 from ulpf.reporting.pdf import generate_verification_pdf
 from ulpf.storage.duckdb.adapter import DuckDBStorage
 
@@ -50,13 +51,19 @@ def process_command(
         None,
         "--output",
         "-o",
-        help="Optional file or directory path to export normalized OCSF JSON events.",
+        help="Optional file or directory path to export normalized OCSF JSON/JSONL/CSV events.",
     ),
     output_format: str = typer.Option(
         "json",
         "--format",
         "-f",
-        help="Export format if --output is set (json, ndjson).",
+        help="Export format if --output is set (json, ndjson, jsonl, csv).",
+    ),
+    batch_size: int = typer.Option(
+        1000,
+        "--batch-size",
+        "-b",
+        help="Configurable streaming batch chunk size (default: 1000).",
     ),
     dry_run: bool = typer.Option(
         False,
@@ -131,8 +138,8 @@ def process_command(
                 dir_path=target_path,
                 source_name=source_name,
                 dry_run=dry_run,
-                output_dir=output_file,
-                limit=limit,
+                output_format=output_format,
+                limit_per_file=limit,
             )
         except Exception as exc:
             if as_json:
@@ -187,13 +194,20 @@ def process_command(
         def _progress_cb(cur: int, tot: int, stage_desc: str, detail_desc: str) -> None:
             stages_output.append((cur, tot, stage_desc, detail_desc))
 
+        # Handle predictable output path if output_file is supplied
+        final_output_path = output_file
+        if output_file:
+            fmt_ext = output_format.lower().replace("ndjson", "jsonl")
+            final_output_path = str(resolve_export_path(target_path, output_file, fmt_ext))
+
         try:
             report = engine.process_file(
                 file_path=target_path,
                 source_name=source_name,
                 dry_run=dry_run,
-                output_file=output_file,
+                output_file=final_output_path,
                 output_format=output_format,
+                batch_size=batch_size,
                 limit=limit,
                 on_stage_progress=_progress_cb if not as_json else None,
             )
@@ -208,7 +222,7 @@ def process_command(
             print(json.dumps(report.to_dict(), indent=2))
             raise typer.Exit(code=0)
 
-        # Handle UNKNOWN format graceful review output
+        # Handle UNKNOWN format review output
         if report.status == "NEEDS_REVIEW":
             console.print(f"Format detected: [bold yellow]{report.detected_format}[/bold yellow]\n")
             console.print("[yellow]ULPF could not confidently normalize this file.[/yellow]\n")
@@ -228,14 +242,64 @@ def process_command(
             console.print(f"[{cur}/{tot}] {st_desc}")
             console.print(f"      [bold green]+[/bold green] {det_desc}")
 
-        # Display Normalized Events Block
-        console.print("\n----------------------------------------")
-        console.print("[bold]NORMALIZED EVENTS[/bold]")
+        # Semantic Normalization Summary
+        q_summary = report.quality_summary
+        if q_summary:
+            console.print("\n----------------------------------------")
+            console.print("[bold]SEMANTIC NORMALIZATION[/bold]")
+            console.print("----------------------------------------\n")
 
+            dom_dist = q_summary.domain_distribution
+            cls_dist = q_summary.class_distribution
+
+            console.print(f"Events classified       : [bold green]{report.events_normalized}[/bold green]")
+            console.print(f"Unknown                 : [bold yellow]{dom_dist.get('unknown', 0)}[/bold yellow]")
+            console.print(f"Unique semantic domains : [cyan]{len(dom_dist)}[/cyan]")
+            console.print(f"Unique OCSF classes     : [cyan]{len(cls_dist)}[/cyan]")
+            console.print(f"Average confidence      : [bold]{q_summary.average_quality:.1f}%[/bold]")
+
+            collapse_str = "[bold red]WARNING: COLLAPSE DETECTED[/bold red]" if q_summary.class_collapse_detected else "[bold green]NOT DETECTED[/bold green]"
+            console.print(f"Class collapse          : {collapse_str}\n")
+
+            console.print("[bold]Class distribution:[/bold]")
+            domain_labels = {
+                "authentication": "Authentication",
+                "network": "Network Activity",
+                "process": "Process Activity",
+                "file": "File Activity",
+                "system": "System Activity",
+                "application": "Application Activity",
+                "security_finding": "Security Finding",
+                "audit_config": "Config / Audit",
+                "unknown": "Unknown",
+            }
+            for d_key, label in domain_labels.items():
+                cnt = dom_dist.get(d_key, 0)
+                if cnt > 0 or d_key in ("authentication", "network", "process", "file", "system", "application", "unknown"):
+                    pct = (cnt / report.events_received * 100.0) if report.events_received > 0 else 0.0
+                    console.print(f"  {label:22s}: [bold]{cnt:6d}[/bold] ({pct:5.1f}%)")
+
+            # Normalization Quality Summary Block
+            console.print("\n----------------------------------------")
+            console.print("[bold]NORMALIZATION QUALITY[/bold]")
+            console.print("----------------------------------------\n")
+            console.print(f"Average Quality : [bold green]{q_summary.average_quality:.1f}%[/bold green]")
+            console.print(f"HIGH            : [green]{q_summary.high_count:6d}[/green] ({q_summary.high_pct:.1f}%)")
+            console.print(f"MEDIUM          : [yellow]{q_summary.medium_count:6d}[/yellow] ({q_summary.medium_pct:.1f}%)")
+            console.print(f"LOW             : [red]{q_summary.low_count:6d}[/red] ({q_summary.low_pct:.1f}%)")
+            console.print(f"VERY LOW        : [bold red]{q_summary.very_low_count:6d}[/bold red] ({q_summary.very_low_pct:.1f}%)")
+            console.print()
+            console.print(f"Validation rate       : [bold]{q_summary.validation_rate:.1f}%[/bold]")
+            console.print(f"Field extraction rate : [bold]{q_summary.field_extraction_rate:.1f}%[/bold]")
+            console.print(f"OCSF mapping rate     : [bold]{q_summary.ocsf_mapping_rate:.1f}%[/bold]")
+
+        # Display Normalized Events Block
         events_to_display = report.normalized_events
-        total_normalized = len(events_to_display)
+        total_normalized = report.events_normalized
 
         if not events_to_display:
+            console.print("\n----------------------------------------")
+            console.print("[bold]NORMALIZED EVENTS[/bold]")
             console.print("----------------------------------------\n")
             console.print("[yellow]No normalized events were produced.[/yellow]")
             if report.status_reason:
@@ -244,11 +308,10 @@ def process_command(
             max_show = (
                 total_normalized
                 if show_all
-                else (limit if (limit is not None and limit > 0) else min(10, total_normalized))
+                else (limit if (limit is not None and limit > 0) else min(5, len(events_to_display)))
             )
-            if total_normalized > max_show and not show_all:
-                console.print(f"[dim]Showing {max_show} of {total_normalized} events[/dim]")
-
+            console.print("\n----------------------------------------")
+            console.print(f"[bold]NORMALIZED EVENTS SAMPLE[/bold] (Showing {max_show} of {total_normalized})")
             console.print("----------------------------------------\n")
 
             for idx, event_data in enumerate(events_to_display[:max_show], 1):
@@ -259,18 +322,44 @@ def process_command(
             if total_normalized > max_show and not show_all:
                 console.print("[dim]Use --show-all to display every normalized event.[/dim]\n")
 
+        # Processing Complete Block
         console.print("----------------------------------------")
         console.print("[bold]PROCESSING COMPLETE[/bold]\n")
         console.print(f"Input events       : [bold]{report.events_received}[/bold]")
         console.print(f"Normalized events  : [bold green]{report.events_normalized}[/bold green]")
         console.print(f"Failed events      : [bold red]{report.events_failed}[/bold red]" if report.events_failed > 0 else "Failed events      : 0")
+        console.print(f"Processing time    : [dim]{report.duration_ms / 1000.0:.3f} sec[/dim]")
+        console.print(f"Throughput         : [bold]{report.throughput_eps:.1f} events/sec[/bold]")
         console.print(f"Format             : [bold cyan]{report.detected_format.title()}[/bold cyan]")
+        console.print(f"Parser             : [bold]{report.parser_name}[/bold]")
         console.print(f"OCSF               : [bold]{report.ocsf_schema_version}[/bold]")
         console.print(f"Status             : [bold green]{report.status}[/bold green]")
+        console.print(f"Ground Truth       : [dim]NOT AVAILABLE (Quality score is heuristic)[/dim]")
         console.print("----------------------------------------")
 
-        if output_file:
-            console.print(f"[dim]Exported {report.events_normalized} events to '{output_file}'[/dim]")
+        if final_output_path:
+            console.print("\nNORMALIZED OUTPUT")
+            console.print("----------------------------------------")
+            console.print(f"Exported {report.events_normalized} events to: [bold green]{final_output_path}[/bold green]")
+            console.print(f"Saved: [bold green]{final_output_path}[/bold green]")
+            console.print(f"Events exported: [bold]{report.events_normalized}[/bold]")
+            console.print("----------------------------------------")
+
+        if pdf or pdf_path is not None:
+            resolved_pdf = pdf_path or f"output/reports/{Path(report.input_target).stem}_report.pdf"
+            try:
+                gen_pdf = generate_verification_pdf(
+                    report=report,
+                    output_path=resolved_pdf,
+                    verify_mode=verify,
+                )
+                console.print("\nPDF REPORT")
+                console.print("----------------------------------------")
+                console.print(f"Saved: [bold green]{gen_pdf}[/bold green]")
+                console.print(f"Events included: [bold]{report.events_normalized}[/bold]")
+                console.print("----------------------------------------")
+            except Exception as exc:
+                console.print(f"[bold red]PDF Generation Error: {exc}[/bold red]")
 
         if verbose:
             console.print("\n[bold cyan]-- VERBOSE STAGE DIAGNOSTICS --[/bold cyan]")
@@ -285,21 +374,6 @@ def process_command(
             if report.lineage_ids:
                 diag_table.add_row("Sample Event ID", report.lineage_ids[0])
             console.print(diag_table)
-
-        if pdf or pdf_path is not None:
-            try:
-                gen_pdf = generate_verification_pdf(
-                    report=report,
-                    output_path=pdf_path,
-                    verify_mode=verify,
-                )
-                console.print("\nPDF REPORT")
-                console.print("----------------------------------------")
-                console.print("Generated:")
-                console.print(f"[bold green]{gen_pdf}[/bold green]")
-                console.print("----------------------------------------")
-            except Exception as exc:
-                console.print(f"[bold red]PDF Generation Error: {exc}[/bold red]")
 
         engine.close()
         raise typer.Exit(code=0)

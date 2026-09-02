@@ -9,10 +9,11 @@ from ulpf.core.interfaces.parser import Parser, ParseStatus
 from ulpf.core.interfaces.mapper import Mapper
 from ulpf.core.interfaces.validator import Validator
 from ulpf.core.interfaces.output import OutputAdapter
-from ulpf.core.models.event import RawEvent
+from ulpf.core.models.event import RawEvent, ParsedEvent, SemanticEvent
 from ulpf.core.models.lineage import LineageRecord
 from ulpf.core.models.result import StageResult
 from ulpf.core.pipeline.context import PipelineContext
+from ulpf.core.security.limits import validate_payload_size, SecurityLimitExceededError
 
 
 class PipelineStage(ABC):
@@ -91,7 +92,6 @@ class IngestStage(PipelineStage):
             )
 
         # Security: payload size boundary enforcement
-        from ulpf.core.security.limits import validate_payload_size, SecurityLimitExceededError
         try:
             validate_payload_size(event.raw_payload)
         except SecurityLimitExceededError as limit_err:
@@ -103,7 +103,8 @@ class IngestStage(PipelineStage):
             )
 
         # Immediate Lossless Raw Preservation
-        if self.storage:
+        is_batch = bool(context.metadata.get("_batch_mode"))
+        if self.storage and not is_batch:
             try:
                 self.storage.store_raw_event(event)
                 context.increment("stored_raw_count")
@@ -318,8 +319,6 @@ class ParseStage(PipelineStage):
                 )
 
             # 3. Store event in context (ParsedEvent or SemanticEvent)
-            from ulpf.core.models.event import ParsedEvent, SemanticEvent
-
             if isinstance(res.event, ParsedEvent):
                 context.parsed_event = res.event
                 output_id = res.event.parsed_id
@@ -711,6 +710,16 @@ class StorageStage(PipelineStage):
                 output_summary={"reason": "No storage adapter configured"},
             )
 
+        is_batch = bool(context.metadata.get("_batch_mode"))
+        if is_batch:
+            duration = (time.monotonic() - start_t) * 1000.0
+            return StageResult(
+                stage_name=self.stage_name,
+                status="success",
+                duration_ms=duration,
+                output_summary={"engine": self.storage.engine_name, "batch_deferred": True},
+            )
+
         try:
             # 1. Store RawEvent if present
             if context.raw_event:
@@ -850,7 +859,7 @@ class LineageStage(PipelineStage):
                 steps=context.transformation_steps,
             )
             context.metadata["lineage_record"] = lineage.model_dump(mode="json")
-            if self.storage:
+            if self.storage and not context.metadata.get("_batch_mode"):
                 try:
                     self.storage.store_lineage(lineage)
                 except Exception:

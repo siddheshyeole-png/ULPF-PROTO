@@ -1,0 +1,63 @@
+{
+  "class_uid": 1003,
+  "category_uid": 1,
+  "name": "system_activity",
+  "caption": "System Activity",
+  "description": "System Activity events report operating system, kernel, hardware, driver, power, or platform state changes and diagnostic events.",
+  "version": "1.1.0",
+  "required_attributes": [
+    "class_uid",
+    "category_uid",
+    "activity_id",
+    "severity_id",
+    "time",
+    "type_uid",
+    "metadata"
+  ],
+  "attributes": {
+    "class_uid": { "type": "integer", "description": "Class identifier (1003)" },
+    "category_uid": { "type": "integer", "description": "Category identifier (1)" },
+    "activity_id": { "type": "integer", "description": "Activity identifier (1=Start/Boot, 2=Stop/Shutdown, 3=Kernel, 4=Hardware, 99=Other, 0=Unknown)" },
+    "severity_id": { "type": "integer", "description": "Normalized severity (1=Info, 2=Low, 3=Medium, 4=High, 5=Critical, 0=Unknown)" },
+    "status_id": { "type": "integer", "description": "Result status (1=Success, 2=Failure, 99=Other, 0=Unknown)" },
+    "time": { "type": "integer", "description": "Event timestamp in milliseconds or seconds since epoch" },
+    "type_uid": { "type": "integer", "description": "Combined type UID (e.g. 100301 for Start)" },
+    "metadata": { "type": "object", "description": "Event metadata including version and original product details" },
+    "system": {
+      "type": "object",
+      "properties": {
+        "hostname": { "type": "string" },
+        "os_name": { "type": "string" },
+        "os_version": { "type": "string" },
+        "architecture": { "type": "string" },
+        "component": { "type": "string" }
+      }
+    },
+    "device": {
+      "type": "object",
+      "properties": {
+        "hostname": { "type": "string" },
+        "ip": { "type": "string" },
+        "type": { "type": "string" }
+      }
+    },
+    "process": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "pid": { "type": "integer" },
+        "cmd_line": { "type": "string" }
+      }
+    },
+    "user": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "uid": { "type": "string" }
+      }
+    },
+    "message": { "type": "string", "description": "Informational or error message from the system" },
+    "raw_data": { "type": "string", "description": "Original raw event line" },
+    "unmapped": { "type": "object", "description": "Raw unmapped attributes" }
+  }
+}
